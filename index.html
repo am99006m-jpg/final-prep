@@ -1,0 +1,1379 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="description" content="FINAL PREP — personal final exams study workspace. Organize subjects, chapters and PDF summaries, and track progress to each exam.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316283F'/%3E%3Cpath d='M18 14h24a6 6 0 0 1 6 6v30H24a6 6 0 0 1-6-6z' fill='%23F5F8FB'/%3E%3Cpath d='M24 26h16M24 34h16M24 42h10' stroke='%230F766E' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<title>FINAL PREP — Final Exams Study Workspace</title>
+<style>
+  :root{
+    --bg:#E6EDF4;
+    --bg-deep:#D8E4EF;
+    --card:#F5F8FB;
+    --card-2:#EDF3F8;
+    --ink:#16283F;
+    --ink-2:#42566E;
+    --muted:#6B7E94;
+    --line:#CBD9E6;
+    --line-soft:#DCE7F0;
+    --navy:#16283F;
+    --amber:#D97706;
+    --green:#2E9E5B;
+    --red:#D64545;
+    --shadow:0 10px 28px rgba(22,40,63,.08),0 2px 6px rgba(22,40,63,.05);
+    --shadow-sm:0 4px 14px rgba(22,40,63,.07);
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;line-height:1.45;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  button,input,select,textarea{font:inherit;color:inherit}
+  button{cursor:pointer}
+  button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+    outline:3px solid rgba(8,145,178,.45);outline-offset:2px;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px 56px}
+
+  /* ---------- Header ---------- */
+  header.top{
+    background:linear-gradient(180deg,#CFDEEC,#DCE8F2);
+    border-bottom:1px solid var(--line);
+  }
+  .top-inner{max-width:1180px;margin:0 auto;padding:18px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:13px;margin-right:auto;min-width:0}
+  .brand-mark{width:46px;height:46px;border-radius:13px;background:var(--navy);display:grid;place-items:center;flex:none;box-shadow:var(--shadow-sm)}
+  .brand-mark svg{width:26px;height:26px}
+  .brand h1{font-size:23px;letter-spacing:.14em;margin:0;font-weight:800}
+  .brand p{margin:1px 0 0;color:var(--ink-2);font-size:13px}
+  .top-actions{display:flex;gap:9px;flex-wrap:wrap}
+  .btn{
+    min-height:40px;padding:9px 16px;border-radius:11px;border:1px solid var(--line);
+    background:var(--card);color:var(--ink);font-weight:600;font-size:14px;
+    display:inline-flex;align-items:center;gap:8px;justify-content:center;text-decoration:none;
+    transition:background .15s,border-color .15s,transform .1s;
+  }
+  .btn:hover{background:#fff;border-color:#B4C8DA}
+  .btn:active{transform:translateY(1px)}
+  .btn svg{width:16px;height:16px;flex:none}
+  .btn-primary{background:var(--navy);border-color:var(--navy);color:#F2F7FC}
+  .btn-primary:hover{background:#213A5C;border-color:#213A5C}
+  .btn-accent{background:var(--accent,#0F766E);border-color:var(--accent,#0F766E);color:#fff}
+  .btn-accent:hover{background:var(--accent,#0F766E);filter:brightness(1.08)}
+  .btn-ghost{background:transparent}
+  .btn-danger{background:#FBEAEA;border-color:#F0C4C4;color:#B02A2A}
+  .btn-danger:hover{background:#F8DCDC;border-color:#E5A8A8}
+  .btn-sm{min-height:36px;padding:6px 12px;font-size:13px;border-radius:9px}
+  .icon-btn{
+    width:36px;height:36px;min-height:36px;padding:0;border-radius:9px;border:1px solid transparent;
+    background:transparent;color:var(--muted);display:inline-grid;place-items:center;flex:none;
+  }
+  .icon-btn:hover{background:var(--card-2);color:var(--ink);border-color:var(--line-soft)}
+  .icon-btn svg{width:17px;height:17px}
+  .icon-btn.danger:hover{background:#FBEAEA;color:#B02A2A;border-color:#F0C4C4}
+  .icon-btn:disabled{opacity:.3;cursor:default;background:transparent;border-color:transparent}
+
+  /* ---------- Dashboard ---------- */
+  .page-head{padding:28px 0 4px;display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}
+  .page-head h2{font-size:27px;margin:0;font-weight:800;letter-spacing:-.01em}
+  .page-head p{margin:4px 0 0;color:var(--ink-2);font-size:14.5px}
+  .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:20px 0 8px}
+  .stat{
+    background:var(--card);border:1px solid var(--line-soft);border-radius:var(--radius);
+    padding:18px 20px;box-shadow:var(--shadow-sm);min-height:138px;display:flex;flex-direction:column;
+  }
+  .stat .label{font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:7px}
+  .stat .label svg{width:15px;height:15px}
+  .stat .big{font-size:31px;font-weight:800;margin:8px 0 2px;letter-spacing:-.02em;line-height:1.1}
+  .stat .sub{color:var(--ink-2);font-size:13.5px;margin-top:auto;padding-top:8px}
+  .stat .sub b{color:var(--ink)}
+  .countdown{font-variant-numeric:tabular-nums}
+  .bar{height:9px;border-radius:99px;background:#DCE7F0;overflow:hidden;margin-top:10px}
+  .bar>i{display:block;height:100%;border-radius:99px;background:var(--accent,#0F766E);transition:width .45s ease}
+  .week{display:flex;gap:6px;align-items:flex-end;height:44px;margin-top:10px}
+  .week .day{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}
+  .week .col{width:100%;max-width:22px;border-radius:5px 5px 2px 2px;background:#C3D5E5;min-height:4px}
+  .week .day.today .col{background:#0F766E}
+  .week .day span{font-size:10.5px;color:var(--muted);font-weight:600}
+  .goal-ctl{display:inline-flex;align-items:center;gap:2px;vertical-align:middle}
+  .goal-ctl button{width:26px;height:26px;min-height:26px;border-radius:7px;border:1px solid var(--line);background:#fff;font-weight:700;line-height:1;padding:0}
+
+  .section-head{display:flex;align-items:center;gap:14px;margin:30px 0 14px;flex-wrap:wrap}
+  .section-head h3{font-size:19px;margin:0;font-weight:800}
+  .section-head .hint{color:var(--muted);font-size:13.5px}
+  .section-head .spacer{margin-left:auto}
+
+  .subjects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  .subject{
+    background:var(--card);border:1px solid var(--line-soft);border-radius:var(--radius);
+    box-shadow:var(--shadow-sm);padding:20px;position:relative;display:flex;flex-direction:column;min-width:0;
+  }
+  .subject::before{
+    content:"";position:absolute;top:-1px;left:22px;width:74px;height:7px;
+    border-radius:0 0 7px 7px;background:var(--accent);
+  }
+  .subject-top{display:flex;align-items:flex-start;gap:13px;margin-top:4px}
+  .subject h4{margin-top:14px}
+  .tile{
+    width:50px;height:50px;border-radius:14px;flex:none;display:grid;place-items:center;
+    background:color-mix(in srgb,var(--accent) 14%,#fff);color:var(--accent);
+  }
+  .tile svg{width:26px;height:26px}
+  .subject h4{margin:2px 0 3px;font-size:17px;font-weight:750;line-height:1.25}
+  .exam-line{color:var(--ink-2);font-size:13.5px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .exam-line svg{width:14px;height:14px;color:var(--muted)}
+  .chip{
+    display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;
+    padding:3px 9px;border-radius:99px;background:color-mix(in srgb,var(--accent) 13%,#fff);color:var(--accent);
+    white-space:nowrap;
+  }
+  .chip.gray{background:var(--card-2);color:var(--muted)}
+  .card-tools{margin-left:auto;display:flex;gap:2px;flex:none}
+  .subject .meta{margin-top:16px;color:var(--ink-2);font-size:13.5px}
+  .subject .meta b{color:var(--ink)}
+  .progress-row{display:flex;align-items:center;gap:12px;margin-top:8px}
+  .progress-row .bar{flex:1;margin-top:0}
+  .pct{font-weight:800;color:var(--accent);font-size:15px;min-width:44px;text-align:right;font-variant-numeric:tabular-nums}
+  .subject-actions{display:flex;gap:9px;margin-top:17px}
+  .subject-actions .btn{flex:1;min-width:0}
+
+  .upcoming{background:var(--card);border:1px solid var(--line-soft);border-radius:var(--radius);box-shadow:var(--shadow-sm);overflow:hidden}
+  .up-row{display:flex;align-items:center;gap:14px;padding:13px 20px;border-top:1px solid var(--line-soft);flex-wrap:wrap}
+  .up-row:first-child{border-top:0}
+  .up-dot{width:11px;height:11px;border-radius:50%;background:var(--accent);flex:none}
+  .up-row .name{font-weight:700;min-width:0}
+  .up-row .when{color:var(--ink-2);font-size:13.5px}
+  .up-row .right{margin-left:auto;display:flex;align-items:center;gap:12px}
+  .up-row .prog{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+
+  .empty{
+    background:var(--card);border:1.5px dashed var(--line);border-radius:var(--radius);
+    padding:38px 24px;text-align:center;color:var(--ink-2);
+  }
+  .empty h4{margin:0 0 6px;color:var(--ink);font-size:17px}
+  .empty p{margin:0 auto 16px;max-width:420px;font-size:14px}
+
+  footer.note{margin-top:34px;color:var(--muted);font-size:13px;text-align:center}
+
+  /* ---------- Subject view ---------- */
+  .back-row{padding:22px 0 0}
+  .subject-hero{
+    background:var(--card);border:1px solid var(--line-soft);border-radius:var(--radius);
+    box-shadow:var(--shadow-sm);padding:22px;margin-top:14px;position:relative;
+  }
+  .subject-hero::before{content:"";position:absolute;top:-1px;left:24px;width:86px;height:7px;border-radius:0 0 7px 7px;background:var(--accent)}
+  .hero-top{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+  .hero-top .tile{width:58px;height:58px;border-radius:16px}
+  .hero-top .tile svg{width:30px;height:30px}
+  .hero-top h2{margin:2px 0 4px;font-size:24px;font-weight:800;line-height:1.2}
+  .hero-stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  .mini-stat{background:var(--card-2);border:1px solid var(--line-soft);border-radius:12px;padding:9px 14px;font-size:13px;color:var(--ink-2)}
+  .mini-stat b{color:var(--ink);font-size:15px}
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 14px;align-items:center}
+  .filter-btn{
+    min-height:38px;padding:7px 15px;border-radius:99px;border:1px solid var(--line);
+    background:var(--card);font-weight:600;font-size:13.5px;color:var(--ink-2);
+  }
+  .filter-btn.active{background:var(--navy);border-color:var(--navy);color:#F2F7FC}
+  .filters .spacer{margin-left:auto}
+  .search{
+    min-height:38px;border:1px solid var(--line);border-radius:99px;background:var(--card);
+    padding:7px 16px;font-size:14px;width:210px;max-width:100%;
+  }
+  .chapters{display:flex;flex-direction:column;gap:12px}
+  .chapter{
+    background:var(--card);border:1px solid var(--line-soft);border-radius:16px;
+    box-shadow:var(--shadow-sm);padding:16px 18px;
+  }
+  .chapter.done{border-color:#CBE6D4}
+  .ch-main{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .ch-check{width:40px;height:40px;display:grid;place-items:center;flex:none;cursor:pointer}
+  .ch-check input{width:23px;height:23px;accent-color:var(--green);cursor:pointer;margin:0}
+  .ch-num{
+    min-width:44px;height:44px;padding:0 8px;border-radius:12px;flex:none;display:grid;place-items:center;
+    background:color-mix(in srgb,var(--accent) 12%,#fff);color:var(--accent);font-weight:800;font-size:14px;
+  }
+  .ch-title{min-width:180px;flex:1}
+  .ch-title .name{font-weight:750;font-size:16px}
+  .chapter.done .ch-title .name{color:var(--muted);text-decoration:line-through;text-decoration-thickness:1.5px}
+  .ch-title .sub{color:var(--muted);font-size:12.5px;margin-top:1px}
+  .status{
+    min-height:38px;border-radius:10px;border:1px solid var(--line);background:#fff;
+    padding:6px 10px;font-size:13.5px;font-weight:600;
+  }
+  .status.s-not-started{color:var(--muted)}
+  .status.s-in-progress{color:var(--amber);border-color:#EBD3AC;background:#FDF6E9}
+  .status.s-completed{color:var(--green);border-color:#BFE0CC;background:#EDF7F0}
+  .ch-tools{display:flex;gap:2px;align-items:center}
+  .ch-body{margin:13px 0 0 54px;border-top:1px solid var(--line-soft);padding-top:13px;display:none}
+  .chapter.open .ch-body{display:block}
+  .notes-label{font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  .notes{
+    width:100%;min-height:74px;border:1px solid var(--line);border-radius:12px;background:#fff;
+    padding:11px 13px;font-size:14px;resize:vertical;
+  }
+  .files-head{display:flex;align-items:center;gap:10px;margin:16px 0 9px;flex-wrap:wrap}
+  .files-head .notes-label{margin:0}
+  .file-list{display:flex;flex-direction:column;gap:8px}
+  .file-row{
+    display:flex;align-items:center;gap:11px;background:var(--card-2);border:1px solid var(--line-soft);
+    border-radius:12px;padding:9px 12px;flex-wrap:wrap;
+  }
+  .file-ico{width:34px;height:34px;border-radius:9px;background:#FBEAEA;color:#C0392B;display:grid;place-items:center;flex:none}
+  .file-ico svg{width:18px;height:18px}
+  .file-meta{min-width:140px;flex:1}
+  .file-meta .fname{font-weight:650;font-size:14px;word-break:break-word}
+  .file-meta .fsize{color:var(--muted);font-size:12px}
+  .no-files{color:var(--muted);font-size:13.5px;margin:2px 0}
+
+  /* ---------- Modal / toast ---------- */
+  .overlay{
+    position:fixed;inset:0;background:rgba(22,40,63,.48);display:none;z-index:60;
+    align-items:flex-start;justify-content:center;padding:28px 16px;overflow-y:auto;
+  }
+  .overlay.show{display:flex}
+  .modal{
+    background:var(--card);border-radius:20px;box-shadow:0 24px 60px rgba(22,40,63,.28);
+    width:100%;max-width:520px;padding:24px;margin:auto 0;
+  }
+  .modal.wide{max-width:920px}
+  .modal h3{margin:0 0 4px;font-size:20px;font-weight:800}
+  .modal .modal-sub{color:var(--ink-2);font-size:14px;margin:0 0 16px}
+  .field{margin-bottom:15px}
+  .field label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+  .field .opt{color:var(--muted);font-weight:500}
+  .field input[type=text],.field input[type=date],.field input[type=number],.field select,.field textarea{
+    width:100%;min-height:44px;border:1px solid var(--line);border-radius:11px;background:#fff;
+    padding:10px 13px;font-size:15px;
+  }
+  .field textarea{min-height:84px;resize:vertical}
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+  .swatches{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+  .swatch{width:38px;height:38px;min-height:38px;border-radius:50%;border:3px solid transparent;padding:0;position:relative}
+  .swatch.sel{border-color:var(--ink);box-shadow:inset 0 0 0 2px #fff}
+  .swatch-custom{width:38px;height:38px;border-radius:50%;border:1.5px dashed var(--muted);display:grid;place-items:center;overflow:hidden;position:relative;cursor:pointer;background:#fff;font-size:17px;color:var(--muted)}
+  .swatch-custom input{position:absolute;inset:0;opacity:0;cursor:pointer}
+  .icon-pick{display:flex;gap:8px;flex-wrap:wrap}
+  .icon-pick button{
+    width:46px;height:46px;min-height:46px;border-radius:12px;border:1.5px solid var(--line);
+    background:#fff;color:var(--ink-2);display:grid;place-items:center;padding:0;
+  }
+  .icon-pick button svg{width:22px;height:22px}
+  .icon-pick button.sel{border-color:var(--navy);background:var(--card-2);color:var(--navy)}
+  .drop{
+    border:1.5px dashed var(--line);border-radius:13px;background:#fff;padding:16px;text-align:center;
+    color:var(--ink-2);font-size:14px;cursor:pointer;display:block;
+  }
+  .drop:hover{border-color:#9FB8CE;background:#FBFCFE}
+  .drop b{color:var(--ink)}
+  .picked-files{margin-top:9px;display:flex;flex-direction:column;gap:6px}
+  .picked{font-size:13px;background:var(--card-2);border:1px solid var(--line-soft);border-radius:9px;padding:7px 11px;display:flex;gap:8px;align-items:center}
+  .picked button{margin-left:auto}
+  .modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:20px;flex-wrap:wrap}
+  .pdf-frame{width:100%;height:min(72vh,760px);border:1px solid var(--line);border-radius:13px;background:#fff}
+  .viewer-head{display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+  .viewer-head h3{margin:0;flex:1;min-width:160px;word-break:break-word}
+  .toast{
+    position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    transform:translate(-50%,16px);background:var(--navy);color:#F2F7FC;padding:12px 20px;border-radius:12px;
+    font-size:14px;font-weight:600;box-shadow:0 14px 34px rgba(22,40,63,.3);opacity:0;pointer-events:none;
+    transition:opacity .25s,transform .25s;z-index:80;max-width:calc(100vw - 32px);text-align:center;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .loading{padding:70px 20px;text-align:center;color:var(--ink-2);font-size:15px}
+
+  @media (max-width:980px){
+    .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .subjects{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (max-width:640px){
+    .wrap{padding:0 14px 48px}
+    .top-inner{padding:14px}
+    .brand h1{font-size:20px}
+    .brand p{display:none}
+    .top-actions{width:100%}
+    .top-actions .btn{flex:1;padding:9px 8px;font-size:13.5px}
+    .stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:11px}
+    .stat{padding:15px;min-height:126px}
+    .stat .big{font-size:25px}
+    .subjects{grid-template-columns:minmax(0,1fr)}
+    .page-head h2{font-size:23px}
+    .field-row{grid-template-columns:1fr}
+    .ch-body{margin-left:0}
+    .ch-title{min-width:130px}
+    .status{order:5}
+    .search{width:100%}
+    .filters .spacer{display:none}
+    .up-row .prog{display:none}
+    .modal{padding:19px}
+    .pdf-frame{height:62vh}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;scroll-behavior:auto!important}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#F5F8FB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h7M9 11h5" stroke="#2DD4BF"/></svg>
+      </div>
+      <div>
+        <h1>FINAL PREP</h1>
+        <p>Your final exams study workspace</p>
+      </div>
+    </div>
+    <nav class="top-actions" aria-label="Workspace actions">
+      <button class="btn" id="btn-export" type="button"></button>
+      <button class="btn" id="btn-import" type="button"></button>
+      <button class="btn btn-primary" id="btn-add-subject" type="button"></button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="app">
+  <div class="loading">Loading your workspace…</div>
+</main>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true">
+  <div class="modal" id="modal"></div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<input type="file" id="import-input" accept="application/json,.json" hidden>
+<input type="file" id="replace-input" accept="application/pdf,.pdf" hidden>
+
+<script>
+(function(){
+"use strict";
+
+/* ================= Icons (inline SVG) ================= */
+var ICONS = {
+  database:'<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+  sigma:'<path d="M18 4H6l7 8-7 8h12"/>',
+  code:'<path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/>',
+  layers:'<path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/>',
+  chart:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',
+  network:'<circle cx="12" cy="5" r="2.6"/><circle cx="5" cy="19" r="2.6"/><circle cx="19" cy="19" r="2.6"/><path d="M12 7.6 6 16.6M12 7.6l6 9M7.6 19h8.8"/>',
+  book:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
+  flask:'<path d="M10 3h4M10 3v6L4.5 19a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L14 9V3"/><path d="M7.5 15h9"/>',
+  calendar:'<rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
+  target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/>',
+  check:'<path d="M4 12.5 9.5 18 20 6.5"/>',
+  list:'<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.3" fill="currentColor"/><circle cx="4.5" cy="12" r="1.3" fill="currentColor"/><circle cx="4.5" cy="18" r="1.3" fill="currentColor"/>',
+  flame:'<path d="M12 3c1 3.5 5 5.6 5 10a5 5 0 0 1-10 0c0-2 1-3.6 2.2-5C10 9.6 10.6 11 12 12c-.6-3 .2-6.4 0-9z"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  folder:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8A2 2 0 0 1 21 9.5V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+  edit:'<path d="M16.5 4.5a2.1 2.1 0 0 1 3 3L8 19l-4.2 1.2L5 16z"/>',
+  trash:'<path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13M10 11v6M14 11v6"/>',
+  up:'<path d="m6 14 6-6 6 6"/>',
+  down:'<path d="m6 10 6 6 6-6"/>',
+  back:'<path d="M15 5l-7 7 7 7"/>',
+  download:'<path d="M12 4v11M7 11l5 5 5-5M4 20h16"/>',
+  upload:'<path d="M12 15V4M7 8l5-5 5 5M4 20h16"/>',
+  eye:'<path d="M2.5 12S6 5 12 5s9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7z"/><circle cx="12" cy="12" r="3"/>',
+  swap:'<path d="M7 4 4 7l3 3M4 7h13M17 20l3-3-3-3M20 17H7"/>',
+  file:'<path d="M6 2.5h8L19 7.5V21a.5.5 0 0 1-.5.5h-12A.5.5 0 0 1 6 21z"/><path d="M13.5 2.5v5.5H19"/>',
+  note:'<path d="M5 4h14v12l-5 4H5z"/><path d="M14 20v-4h5M8.5 9h7M8.5 12.5h4"/>',
+  x:'<path d="M6 6l12 12M18 6 6 18"/>'
+};
+function icon(name, size){
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"'+(size?' width="'+size+'" height="'+size+'"':'')+'>'+(ICONS[name]||ICONS.book)+'</svg>';
+}
+var ICON_KEYS = ["database","sigma","code","layers","chart","network","book","flask"];
+var PALETTE = ["#0F766E","#EA7A28","#7C5CD6","#2E9E5B","#E85D5D","#0891B2","#2563EB","#C0267A","#B45309","#475569"];
+
+/* ================= Seed data (verified from Drive Lectures folders) ================= */
+function seedState(){
+  var defs = [
+    {name:"Introduction to Database Systems", examDate:"2027-01-03", color:"#0F766E", icon:"database",
+     chapters:[["DB CH1","1"],["DB CH2","2"],["DB CH3","3"],["DB CH4","4"],["DB CH6","6"]]},
+    {name:"Mathematics 3", examDate:"2027-01-05", color:"#EA7A28", icon:"sigma",
+     chapters:range(1,22).map(function(n){return ["M3 L"+n, String(n)];})},
+    {name:"Object Oriented Programming", examDate:"2027-01-10", color:"#7C5CD6", icon:"code",
+     chapters:[["OOP L1-2","1-2"]].concat(range(3,13).map(function(n){return ["OOP L"+n, String(n)];}))},
+    {name:"Introduction to Software Engineering", examDate:"2027-01-13", color:"#2E9E5B", icon:"layers",
+     chapters:range(1,6).map(function(n){return ["SW Week "+n, String(n)];})},
+    {name:"Probability and Statistics 2", examDate:"2027-01-16", color:"#E85D5D", icon:"chart",
+     chapters:range(1,11).map(function(n){return ["PS2 L"+n, String(n)];})},
+    {name:"Computer Networks Technology", examDate:"2027-01-18", color:"#0891B2", icon:"network",
+     chapters:[["Lecture 1 - Introduction","1"],["Lecture 2 - Physical Layer","2"],
+               ["Lecture 3 - Data Link Layer","3"],["Lecture 4 - Medium Access Control Sublayer","4"],
+               ["Lecture 5 - Network Layer","5"]]}
+  ];
+  var subjects = [], chapters = [];
+  defs.forEach(function(d, si){
+    var sid = "s" + (si+1);
+    subjects.push({id:sid, name:d.name, examDate:d.examDate, color:d.color, icon:d.icon, order:si});
+    d.chapters.forEach(function(c, ci){
+      chapters.push({id:sid+"c"+(ci+1), subjectId:sid, name:c[0], number:c[1],
+                     status:"not-started", notes:"", order:ci, completedAt:null});
+    });
+  });
+  return {subjects:subjects, chapters:chapters, activity:[], dailyGoal:3};
+}
+function range(a,b){ var r=[]; for(var i=a;i<=b;i++) r.push(i); return r; }
+function uid(p){ return (p||"id") + Date.now().toString(36) + Math.random().toString(36).slice(2,8); }
+
+/* ================= IndexedDB persistence ================= */
+var DB_NAME = "final-prep-db", DB_VERSION = 1, db = null;
+function openDB(){
+  return new Promise(function(resolve, reject){
+    var req = indexedDB.open(DB_NAME, DB_VERSION);
+    req.onupgradeneeded = function(){
+      var d = req.result;
+      if(!d.objectStoreNames.contains("state")) d.createObjectStore("state");
+      if(!d.objectStoreNames.contains("files")) d.createObjectStore("files", {keyPath:"id"});
+    };
+    req.onsuccess = function(){ db = req.result; resolve(db); };
+    req.onerror = function(){ reject(req.error); };
+  });
+}
+function tx(store, mode){
+  return db.transaction(store, mode).objectStore(store);
+}
+function reqPromise(req){
+  return new Promise(function(resolve, reject){
+    req.onsuccess = function(){ resolve(req.result); };
+    req.onerror = function(){ reject(req.error); };
+  });
+}
+function loadState(){
+  return reqPromise(tx("state","readonly").get("app"));
+}
+function saveState(){
+  return reqPromise(tx("state","readwrite").put(state, "app")).catch(function(e){
+    toast("Could not save — browser storage may be full.");
+    console.error(e);
+  });
+}
+function loadFileMeta(){
+  return new Promise(function(resolve){
+    var meta = [];
+    var cursorReq = tx("files","readonly").openCursor();
+    cursorReq.onsuccess = function(){
+      var cursor = cursorReq.result;
+      if(cursor){
+        var v = cursor.value;
+        meta.push({id:v.id, chapterId:v.chapterId, name:v.name, size:v.size, addedAt:v.addedAt});
+        cursor.continue();
+      } else resolve(meta);
+    };
+    cursorReq.onerror = function(){ resolve(meta); };
+  });
+}
+function putFile(record){ return reqPromise(tx("files","readwrite").put(record)); }
+function getFile(id){ return reqPromise(tx("files","readonly").get(id)); }
+function deleteFileRecord(id){ return reqPromise(tx("files","readwrite").delete(id)); }
+function clearFiles(){ return reqPromise(tx("files","readwrite").clear()); }
+function allFiles(){ return reqPromise(tx("files","readonly").getAll()); }
+
+/* ================= App state ================= */
+var state = null;
+var fileMeta = [];
+var view = {subjectId:null, filter:"all", query:"", openChapters:{}};
+var EXAM_TIME = "4:30–6:30 PM";
+
+function subjectsSorted(){
+  return state.subjects.slice().sort(function(a,b){ return a.order-b.order; });
+}
+function chaptersOf(sid){
+  return state.chapters.filter(function(c){ return c.subjectId===sid; })
+                       .sort(function(a,b){ return a.order-b.order; });
+}
+function subjectById(id){
+  return state.subjects.filter(function(s){ return s.id===id; })[0] || null;
+}
+function chapterById(id){
+  return state.chapters.filter(function(c){ return c.id===id; })[0] || null;
+}
+function filesOf(chapterId){
+  return fileMeta.filter(function(f){ return f.chapterId===chapterId; })
+                 .sort(function(a,b){ return a.addedAt-b.addedAt; });
+}
+function statsFor(sid){
+  var chs = sid ? chaptersOf(sid) : state.chapters;
+  var done = chs.filter(function(c){ return c.status==="completed"; }).length;
+  var prog = chs.filter(function(c){ return c.status==="in-progress"; }).length;
+  return {total:chs.length, done:done, prog:prog, left:chs.length-done,
+          pct: chs.length ? Math.round(done/chs.length*100) : 0};
+}
+function esc(s){
+  return String(s==null?"":s).replace(/[&<>"']/g, function(m){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m];
+  });
+}
+function fmtDate(iso){
+  var d = new Date(iso+"T12:00:00");
+  return d.toLocaleDateString(undefined,{weekday:"short", month:"short", day:"numeric", year:"numeric"});
+}
+function examStart(s){ return new Date(s.examDate+"T16:30:00"); }
+function examEnd(s){ return new Date(s.examDate+"T18:30:00"); }
+function daysUntil(s){
+  var now = new Date(); now.setHours(0,0,0,0);
+  var d = new Date(s.examDate+"T00:00:00");
+  return Math.round((d-now)/86400000);
+}
+function daysChip(s){
+  var n = daysUntil(s);
+  if(n > 1) return n+" days left";
+  if(n === 1) return "Tomorrow";
+  if(n === 0) return "Exam today";
+  return "Done";
+}
+function todayKey(d){
+  d = d || new Date();
+  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+}
+function fmtSize(bytes){
+  if(bytes < 1024) return bytes+" B";
+  if(bytes < 1048576) return (bytes/1024).toFixed(0)+" KB";
+  return (bytes/1048576).toFixed(1)+" MB";
+}
+
+/* ================= Toast & modal ================= */
+var toastTimer = null;
+function toast(msg){
+  var t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 3200);
+}
+var overlay = document.getElementById("overlay");
+var modalEl = document.getElementById("modal");
+var viewerUrl = null;
+function openModal(html, wide){
+  modalEl.className = "modal" + (wide ? " wide" : "");
+  modalEl.innerHTML = html;
+  overlay.classList.add("show");
+  var first = modalEl.querySelector("input[type=text],input[type=date],textarea,select");
+  if(first) setTimeout(function(){ first.focus(); }, 60);
+}
+function closeModal(){
+  overlay.classList.remove("show");
+  modalEl.innerHTML = "";
+  if(viewerUrl){ URL.revokeObjectURL(viewerUrl); viewerUrl = null; }
+}
+overlay.addEventListener("click", function(e){ if(e.target === overlay) closeModal(); });
+document.addEventListener("keydown", function(e){
+  if(e.key === "Escape" && overlay.classList.contains("show")) closeModal();
+});
+function confirmModal(title, body, confirmLabel, onConfirm){
+  openModal(
+    "<h3>"+esc(title)+"</h3><p class='modal-sub'>"+esc(body)+"</p>"+
+    "<div class='modal-actions'>"+
+      "<button class='btn' id='m-cancel' type='button'>Cancel</button>"+
+      "<button class='btn btn-danger' id='m-ok' type='button'>"+esc(confirmLabel)+"</button>"+
+    "</div>");
+  document.getElementById("m-cancel").onclick = closeModal;
+  document.getElementById("m-ok").onclick = function(){ closeModal(); onConfirm(); };
+}
+
+/* ================= Header buttons ================= */
+document.getElementById("btn-export").innerHTML = icon("download")+"Export backup";
+document.getElementById("btn-import").innerHTML = icon("upload")+"Import";
+document.getElementById("btn-add-subject").innerHTML = icon("plus")+"Add subject";
+document.getElementById("btn-add-subject").onclick = function(){ subjectForm(null); };
+document.getElementById("btn-export").onclick = exportBackup;
+document.getElementById("btn-import").onclick = function(){
+  document.getElementById("import-input").click();
+};
+document.getElementById("import-input").addEventListener("change", function(e){
+  var f = e.target.files[0];
+  e.target.value = "";
+  if(f) importBackup(f);
+});
+
+/* ================= Dashboard ================= */
+function nextExam(){
+  var now = new Date();
+  var upcoming = subjectsSorted()
+    .filter(function(s){ return examEnd(s) > now; })
+    .sort(function(a,b){ return examStart(a)-examStart(b); });
+  return upcoming[0] || null;
+}
+function countdownText(s){
+  var now = new Date(), start = examStart(s), end = examEnd(s);
+  if(now >= start && now <= end) return "In progress now";
+  var ms = start - now;
+  var days = Math.floor(ms/86400000);
+  var hrs = Math.floor(ms%86400000/3600000);
+  var mins = Math.floor(ms%3600000/60000);
+  if(days > 0) return days+"d "+hrs+"h "+mins+"m";
+  if(hrs > 0) return hrs+"h "+mins+"m";
+  return mins+"m";
+}
+function renderDashboard(){
+  var all = statsFor(null);
+  var nxt = nextExam();
+  var today = todayKey();
+  var doneToday = state.activity.filter(function(a){ return a.date===today; }).length;
+  var goal = state.dailyGoal || 3;
+
+  var weekHtml = "";
+  for(var i=6;i>=0;i--){
+    var d = new Date(); d.setDate(d.getDate()-i);
+    var key = todayKey(d);
+    var count = state.activity.filter(function(a){ return a.date===key; }).length;
+    var h = Math.max(4, Math.min(30, count*9));
+    weekHtml += "<div class='day"+(i===0?" today":"")+"' title='"+count+" completed'>"+
+      "<div class='col' style='height:"+h+"px'></div><span>"+
+      d.toLocaleDateString(undefined,{weekday:"narrow"})+"</span></div>";
+  }
+
+  var nextHtml;
+  if(nxt){
+    nextHtml =
+      "<div class='label' style='color:"+nxt.color+"'>"+icon("clock")+"Next exam</div>"+
+      "<div class='big countdown' id='countdown' style='color:"+nxt.color+"'>"+countdownText(nxt)+"</div>"+
+      "<div class='sub'><b>"+esc(nxt.name)+"</b><br>"+fmtDate(nxt.examDate)+" · "+EXAM_TIME+"</div>";
+  } else {
+    nextHtml =
+      "<div class='label'>"+icon("check")+"Next exam</div>"+
+      "<div class='big'>All done</div>"+
+      "<div class='sub'>Every scheduled exam has passed. Well done!</div>";
+  }
+
+  var subjects = subjectsSorted();
+  var cards = subjects.map(function(s, idx){
+    var st = statsFor(s.id);
+    return "<article class='subject' style='--accent:"+s.color+"'>"+
+      "<div class='subject-top'>"+
+        "<div class='tile'>"+icon(s.icon)+"</div>"+
+        "<div class='card-tools'>"+
+          "<button class='icon-btn' data-act='s-up' data-id='"+s.id+"' aria-label='Move subject up' "+(idx===0?"disabled":"")+">"+icon("up")+"</button>"+
+          "<button class='icon-btn' data-act='s-down' data-id='"+s.id+"' aria-label='Move subject down' "+(idx===subjects.length-1?"disabled":"")+">"+icon("down")+"</button>"+
+          "<button class='icon-btn' data-act='s-edit' data-id='"+s.id+"' aria-label='Edit subject'>"+icon("edit")+"</button>"+
+          "<button class='icon-btn danger' data-act='s-del' data-id='"+s.id+"' aria-label='Delete subject'>"+icon("trash")+"</button>"+
+        "</div>"+
+      "</div>"+
+      "<h4>"+esc(s.name)+"</h4>"+
+      "<div class='exam-line'>"+icon("calendar")+fmtDate(s.examDate)+" · "+EXAM_TIME+"</div>"+
+      "<div class='meta'><span class='chip'>"+daysChip(s)+"</span> &nbsp;<b>"+st.total+"</b> chapters in Lecture folder · <b>"+st.done+"</b> completed"+
+        (st.prog ? " · <b>"+st.prog+"</b> in progress" : "")+"</div>"+
+      "<div class='progress-row'><div class='bar'><i style='width:"+st.pct+"%'></i></div><div class='pct'>"+st.pct+"%</div></div>"+
+      "<div class='subject-actions'>"+
+        "<button class='btn btn-accent' data-act='open' data-id='"+s.id+"'>"+icon("folder")+"Open folder</button>"+
+        "<button class='btn' data-act='quick-add' data-id='"+s.id+"'>"+icon("plus")+"Add chapter / PDF</button>"+
+      "</div>"+
+    "</article>";
+  }).join("");
+
+  var upcoming = subjects.slice().sort(function(a,b){ return examStart(a)-examStart(b); }).map(function(s){
+    var st = statsFor(s.id);
+    return "<div class='up-row' style='--accent:"+s.color+"'>"+
+      "<span class='up-dot'></span>"+
+      "<span class='name'>"+esc(s.name)+"</span>"+
+      "<span class='when'>"+fmtDate(s.examDate)+" · "+EXAM_TIME+"</span>"+
+      "<span class='right'><span class='prog'>"+st.done+" / "+st.total+" chapters · "+st.pct+"%</span>"+
+      "<span class='chip'>"+daysChip(s)+"</span></span>"+
+    "</div>";
+  }).join("");
+
+  document.getElementById("app").innerHTML =
+    "<div class='page-head'><div>"+
+      "<h2>Final exams workspace</h2>"+
+      "<p>"+new Date().toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric",year:"numeric"})+
+      " — one chapter at a time, boda. You've got this.</p>"+
+    "</div></div>"+
+
+    "<section class='stats'>"+
+      "<div class='stat'>"+nextHtml+"</div>"+
+      "<div class='stat' style='--accent:#2563EB'>"+
+        "<div class='label'>"+icon("target")+"Overall progress</div>"+
+        "<div class='big'>"+all.pct+"%</div>"+
+        "<div class='bar'><i style='width:"+all.pct+"%'></i></div>"+
+        "<div class='sub'><b>"+all.done+"</b> of <b>"+all.total+"</b> chapters completed</div>"+
+      "</div>"+
+      "<div class='stat'>"+
+        "<div class='label'>"+icon("list")+"Chapters</div>"+
+        "<div class='big'>"+all.done+" <span style='color:var(--muted);font-size:19px;font-weight:650'>/ "+all.total+"</span></div>"+
+        "<div class='sub'><b>"+all.left+"</b> remaining · <b>"+all.prog+"</b> in progress</div>"+
+      "</div>"+
+      "<div class='stat'>"+
+        "<div class='label'>"+icon("flame")+"Today's study</div>"+
+        "<div class='big'>"+doneToday+" <span style='color:var(--muted);font-size:19px;font-weight:650'>/ "+goal+" goal</span></div>"+
+        "<div class='week'>"+weekHtml+"</div>"+
+        "<div class='sub'>Completed today · last 7 days &nbsp;"+
+          "<span class='goal-ctl'><button id='goal-minus' aria-label='Lower daily goal'>−</button>"+
+          "<button id='goal-plus' aria-label='Raise daily goal'>+</button></span> goal</div>"+
+      "</div>"+
+    "</section>"+
+
+    "<div class='section-head'><h3>Subjects</h3>"+
+      "<span class='hint'>"+subjects.length+" folders · "+all.total+" chapters total</span>"+
+      "<span class='spacer'></span>"+
+      "<button class='btn btn-sm' id='dash-add-subject'>"+icon("plus")+"Add subject</button>"+
+    "</div>"+
+    (subjects.length
+      ? "<section class='subjects'>"+cards+"</section>"
+      : "<div class='empty'><h4>No subjects yet</h4><p>Add your first subject folder to start organizing chapters and PDF summaries.</p>"+
+        "<button class='btn btn-primary' id='empty-add-subject'>"+icon("plus")+"Add subject</button></div>")+
+
+    (subjects.length
+      ? "<div class='section-head'><h3>Upcoming exams</h3><span class='hint'>All exams "+EXAM_TIME+"</span></div>"+
+        "<section class='upcoming'>"+upcoming+"</section>"
+      : "")+
+
+    "<footer class='note'>Everything is saved in this browser automatically — subjects, chapters, notes and uploaded PDFs stay after you close the tab. Use Export backup to keep a copy you can restore anywhere.</footer>";
+
+  document.getElementById("dash-add-subject").onclick = function(){ subjectForm(null); };
+  var emptyBtn = document.getElementById("empty-add-subject");
+  if(emptyBtn) emptyBtn.onclick = function(){ subjectForm(null); };
+  document.getElementById("goal-minus").onclick = function(){
+    state.dailyGoal = Math.max(1, goal-1); saveState(); render();
+  };
+  document.getElementById("goal-plus").onclick = function(){
+    state.dailyGoal = Math.min(30, goal+1); saveState(); render();
+  };
+  bindCardActions();
+}
+
+function bindCardActions(){
+  var app = document.getElementById("app");
+  app.querySelectorAll("[data-act]").forEach(function(btn){
+    btn.onclick = function(){
+      var id = btn.getAttribute("data-id"), act = btn.getAttribute("data-act");
+      if(act === "open"){ view.subjectId = id; view.filter = "all"; view.query = ""; render(); window.scrollTo(0,0); }
+      else if(act === "quick-add"){ view.subjectId = id; render(); chapterForm(id, null); }
+      else if(act === "s-edit"){ subjectForm(subjectById(id)); }
+      else if(act === "s-del"){ deleteSubject(id); }
+      else if(act === "s-up"){ moveSubject(id, -1); }
+      else if(act === "s-down"){ moveSubject(id, 1); }
+    };
+  });
+}
+function moveSubject(id, dir){
+  var list = subjectsSorted();
+  var i = list.findIndex(function(s){ return s.id===id; });
+  var j = i + dir;
+  if(j < 0 || j >= list.length) return;
+  var tmp = list[i].order; list[i].order = list[j].order; list[j].order = tmp;
+  saveState(); render();
+}
+function deleteSubject(id){
+  var s = subjectById(id);
+  var st = statsFor(id);
+  confirmModal("Delete subject?",
+    "\""+s.name+"\" and its "+st.total+" chapters, notes and uploaded PDFs will be permanently deleted.",
+    "Delete subject", function(){
+      var chapterIds = chaptersOf(id).map(function(c){ return c.id; });
+      var doomed = fileMeta.filter(function(f){ return chapterIds.indexOf(f.chapterId) !== -1; });
+      Promise.all(doomed.map(function(f){ return deleteFileRecord(f.id); })).then(function(){
+        fileMeta = fileMeta.filter(function(f){ return chapterIds.indexOf(f.chapterId) === -1; });
+        state.chapters = state.chapters.filter(function(c){ return c.subjectId !== id; });
+        state.subjects = state.subjects.filter(function(x){ return x.id !== id; });
+        if(view.subjectId === id) view.subjectId = null;
+        saveState(); render(); toast("Subject deleted.");
+      });
+    });
+}
+
+/* ================= Subject view ================= */
+var STATUS_LABEL = {"not-started":"Not started","in-progress":"In progress","completed":"Completed"};
+
+function renderSubject(){
+  var s = subjectById(view.subjectId);
+  if(!s){ view.subjectId = null; renderDashboard(); return; }
+  var st = statsFor(s.id);
+  var chapters = chaptersOf(s.id);
+  var q = view.query.trim().toLowerCase();
+  var visible = chapters.filter(function(c){
+    if(view.filter !== "all" && c.status !== view.filter) return false;
+    if(q && c.name.toLowerCase().indexOf(q) === -1) return false;
+    return true;
+  });
+
+  var rows = visible.map(function(c){
+    var idx = chapters.indexOf(c);
+    var files = filesOf(c.id);
+    var open = !!view.openChapters[c.id];
+    var fileRows = files.map(function(f){
+      return "<div class='file-row'>"+
+        "<div class='file-ico'>"+icon("file")+"</div>"+
+        "<div class='file-meta'><div class='fname'>"+esc(f.name)+"</div>"+
+        "<div class='fsize'>PDF · "+fmtSize(f.size)+"</div></div>"+
+        "<button class='btn btn-sm' data-fact='view' data-fid='"+f.id+"'>"+icon("eye")+"View</button>"+
+        "<button class='btn btn-sm' data-fact='download' data-fid='"+f.id+"' aria-label='Download "+esc(f.name)+"'>"+icon("download")+"</button>"+
+        "<button class='btn btn-sm' data-fact='replace' data-fid='"+f.id+"' aria-label='Replace "+esc(f.name)+"'>"+icon("swap")+"</button>"+
+        "<button class='btn btn-sm btn-danger' data-fact='delete' data-fid='"+f.id+"' aria-label='Delete "+esc(f.name)+"'>"+icon("trash")+"</button>"+
+      "</div>";
+    }).join("");
+
+    return "<article class='chapter"+(c.status==="completed"?" done":"")+(open?" open":"")+"' data-chapter='"+c.id+"'>"+
+      "<div class='ch-main'>"+
+        "<label class='ch-check' title='Mark completed'><input type='checkbox' data-cact='check' data-id='"+c.id+"' "+(c.status==="completed"?"checked":"")+" aria-label='Mark "+esc(c.name)+" completed'></label>"+
+        "<div class='ch-num'>"+esc(c.number || "•")+"</div>"+
+        "<div class='ch-title'><div class='name'>"+esc(c.name)+"</div>"+
+          "<div class='sub'>"+(files.length ? files.length+" PDF"+(files.length>1?"s":"")+" attached" : "No PDF yet")+
+          (c.notes ? " · has notes" : "")+"</div></div>"+
+        "<select class='status s-"+c.status+"' data-cact='status' data-id='"+c.id+"' aria-label='Study status for "+esc(c.name)+"'>"+
+          ["not-started","in-progress","completed"].map(function(v){
+            return "<option value='"+v+"'"+(c.status===v?" selected":"")+">"+STATUS_LABEL[v]+"</option>";
+          }).join("")+
+        "</select>"+
+        "<div class='ch-tools'>"+
+          "<button class='icon-btn' data-cact='toggle' data-id='"+c.id+"' aria-label='Notes and PDFs for "+esc(c.name)+"'>"+icon(open?"up":"note")+"</button>"+
+          "<button class='icon-btn' data-cact='up' data-id='"+c.id+"' aria-label='Move chapter up' "+(idx===0?"disabled":"")+">"+icon("up")+"</button>"+
+          "<button class='icon-btn' data-cact='down' data-id='"+c.id+"' aria-label='Move chapter down' "+(idx===chapters.length-1?"disabled":"")+">"+icon("down")+"</button>"+
+          "<button class='icon-btn' data-cact='edit' data-id='"+c.id+"' aria-label='Edit chapter'>"+icon("edit")+"</button>"+
+          "<button class='icon-btn danger' data-cact='del' data-id='"+c.id+"' aria-label='Delete chapter'>"+icon("trash")+"</button>"+
+        "</div>"+
+      "</div>"+
+      "<div class='ch-body'>"+
+        "<div class='notes-label'>Personal notes</div>"+
+        "<textarea class='notes' data-notes='"+c.id+"' placeholder='Important reminders, formulas, traps to watch for…'>"+esc(c.notes)+"</textarea>"+
+        "<div class='files-head'><span class='notes-label'>PDF summaries</span>"+
+          "<button class='btn btn-sm' data-cact='upload' data-id='"+c.id+"'>"+icon("upload")+"Upload PDF</button>"+
+        "</div>"+
+        (files.length ? "<div class='file-list'>"+fileRows+"</div>"
+                      : "<p class='no-files'>Upload your own summary PDF for this chapter and read it right here.</p>")+
+      "</div>"+
+    "</article>";
+  }).join("");
+
+  document.getElementById("app").innerHTML =
+    "<div class='back-row'><button class='btn btn-sm' id='btn-back'>"+icon("back")+"All subjects</button></div>"+
+    "<section class='subject-hero' style='--accent:"+s.color+"'>"+
+      "<div class='hero-top'>"+
+        "<div class='tile'>"+icon(s.icon)+"</div>"+
+        "<div style='flex:1;min-width:200px'>"+
+          "<h2>"+esc(s.name)+"</h2>"+
+          "<div class='exam-line'>"+icon("calendar")+"Exam "+fmtDate(s.examDate)+" · "+EXAM_TIME+
+          " &nbsp;<span class='chip'>"+daysChip(s)+"</span></div>"+
+        "</div>"+
+        "<div style='display:flex;gap:9px;flex-wrap:wrap'>"+
+          "<button class='btn' id='hero-edit'>"+icon("edit")+"Edit subject</button>"+
+          "<button class='btn btn-accent' id='hero-add'>"+icon("plus")+"Add chapter / PDF</button>"+
+        "</div>"+
+      "</div>"+
+      "<div class='progress-row' style='margin-top:18px'><div class='bar'><i style='width:"+st.pct+"%'></i></div><div class='pct'>"+st.pct+"%</div></div>"+
+      "<div class='hero-stats'>"+
+        "<span class='mini-stat'><b>"+st.total+"</b> chapters</span>"+
+        "<span class='mini-stat'><b>"+st.done+"</b> completed</span>"+
+        "<span class='mini-stat'><b>"+st.prog+"</b> in progress</span>"+
+        "<span class='mini-stat'><b>"+st.left+"</b> remaining</span>"+
+      "</div>"+
+    "</section>"+
+
+    "<div class='filters'>"+
+      ["all","not-started","in-progress","completed"].map(function(f){
+        var label = f==="all" ? "All" : STATUS_LABEL[f];
+        return "<button class='filter-btn"+(view.filter===f?" active":"")+"' data-filter='"+f+"'>"+label+"</button>";
+      }).join("")+
+      "<span class='spacer'></span>"+
+      "<input class='search' id='ch-search' type='search' placeholder='Search chapters…' value='"+esc(view.query)+"' aria-label='Search chapters'>"+
+    "</div>"+
+
+    (chapters.length === 0
+      ? "<div class='empty'><h4>This folder is empty</h4><p>Add your first chapter or study material — you can add as many as you need, each with its own PDF summaries and notes.</p>"+
+        "<button class='btn btn-accent' style='--accent:"+s.color+"' id='empty-add-chapter'>"+icon("plus")+"Add chapter / PDF</button></div>"
+      : visible.length
+        ? "<section class='chapters' style='--accent:"+s.color+"'>"+rows+"</section>"
+        : "<div class='empty'><h4>Nothing matches</h4><p>No chapters match this filter or search.</p></div>")+
+
+    "<div style='margin-top:20px;text-align:center'>"+
+      "<button class='btn' id='bottom-add'>"+icon("plus")+"Add chapter / PDF</button>"+
+    "</div>";
+
+  document.getElementById("btn-back").onclick = function(){
+    view.subjectId = null; render(); window.scrollTo(0,0);
+  };
+  document.getElementById("hero-edit").onclick = function(){ subjectForm(s); };
+  document.getElementById("hero-add").onclick = function(){ chapterForm(s.id, null); };
+  document.getElementById("bottom-add").onclick = function(){ chapterForm(s.id, null); };
+  var emptyAdd = document.getElementById("empty-add-chapter");
+  if(emptyAdd) emptyAdd.onclick = function(){ chapterForm(s.id, null); };
+
+  document.querySelectorAll("[data-filter]").forEach(function(b){
+    b.onclick = function(){ view.filter = b.getAttribute("data-filter"); render(); };
+  });
+  var search = document.getElementById("ch-search");
+  search.addEventListener("input", function(){
+    view.query = search.value;
+    var pos = search.selectionStart;
+    render();
+    var again = document.getElementById("ch-search");
+    again.focus(); again.setSelectionRange(pos, pos);
+  });
+
+  bindChapterActions(s);
+}
+
+function setChapterStatus(c, status){
+  var was = c.status;
+  c.status = status;
+  if(status === "completed" && was !== "completed"){
+    c.completedAt = new Date().toISOString();
+    state.activity.push({id:uid("a"), chapterId:c.id, date:todayKey()});
+  }
+  if(status !== "completed" && was === "completed"){
+    c.completedAt = null;
+    for(var i=state.activity.length-1;i>=0;i--){
+      if(state.activity[i].chapterId === c.id){ state.activity.splice(i,1); break; }
+    }
+  }
+  saveState();
+}
+function moveChapter(id, dir){
+  var c = chapterById(id);
+  var list = chaptersOf(c.subjectId);
+  var i = list.findIndex(function(x){ return x.id===id; });
+  var j = i + dir;
+  if(j < 0 || j >= list.length) return;
+  var tmp = list[i].order; list[i].order = list[j].order; list[j].order = tmp;
+  saveState(); render();
+}
+function deleteChapter(id){
+  var c = chapterById(id);
+  var files = filesOf(id);
+  confirmModal("Delete chapter?",
+    "\""+c.name+"\""+(files.length ? " and its "+files.length+" attached PDF"+(files.length>1?"s":"") : "")+" will be permanently deleted.",
+    "Delete chapter", function(){
+      Promise.all(files.map(function(f){ return deleteFileRecord(f.id); })).then(function(){
+        fileMeta = fileMeta.filter(function(f){ return f.chapterId !== id; });
+        state.chapters = state.chapters.filter(function(x){ return x.id !== id; });
+        state.activity = state.activity.filter(function(a){ return a.chapterId !== id; });
+        delete view.openChapters[id];
+        saveState(); render(); toast("Chapter deleted.");
+      });
+    });
+}
+
+function bindChapterActions(s){
+  var app = document.getElementById("app");
+
+  app.querySelectorAll("[data-cact]").forEach(function(el){
+    var act = el.getAttribute("data-cact"), id = el.getAttribute("data-id");
+    if(act === "check"){
+      el.addEventListener("change", function(){
+        var c = chapterById(id);
+        setChapterStatus(c, el.checked ? "completed" : "not-started");
+        if(el.checked) toast("Nice — \""+c.name+"\" completed.");
+        render();
+      });
+    } else if(act === "status"){
+      el.addEventListener("change", function(){
+        setChapterStatus(chapterById(id), el.value);
+        render();
+      });
+    } else {
+      el.onclick = function(){
+        if(act === "toggle"){ view.openChapters[id] = !view.openChapters[id]; render(); }
+        else if(act === "up") moveChapter(id, -1);
+        else if(act === "down") moveChapter(id, 1);
+        else if(act === "edit") chapterForm(s.id, chapterById(id));
+        else if(act === "del") deleteChapter(id);
+        else if(act === "upload") pickPdfs(id);
+      };
+    }
+  });
+
+  app.querySelectorAll("[data-notes]").forEach(function(area){
+    var id = area.getAttribute("data-notes");
+    var timer = null;
+    area.addEventListener("input", function(){
+      chapterById(id).notes = area.value;
+      clearTimeout(timer);
+      timer = setTimeout(saveState, 500);
+    });
+    area.addEventListener("blur", function(){
+      chapterById(id).notes = area.value;
+      saveState();
+    });
+  });
+
+  app.querySelectorAll("[data-fact]").forEach(function(btn){
+    btn.onclick = function(){
+      var fid = btn.getAttribute("data-fid"), act = btn.getAttribute("data-fact");
+      if(act === "view") viewPdf(fid);
+      else if(act === "download") downloadPdf(fid);
+      else if(act === "replace") replacePdf(fid);
+      else if(act === "delete") deletePdf(fid);
+    };
+  });
+}
+
+/* ================= PDF handling ================= */
+function pickPdfs(chapterId){
+  var input = document.createElement("input");
+  input.type = "file";
+  input.accept = "application/pdf,.pdf";
+  input.multiple = true;
+  input.onchange = function(){
+    if(input.files.length) addPdfs(chapterId, Array.prototype.slice.call(input.files));
+  };
+  input.click();
+}
+function addPdfs(chapterId, files){
+  var pdfs = files.filter(function(f){
+    return f.type === "application/pdf" || /\.pdf$/i.test(f.name);
+  });
+  if(!pdfs.length){ toast("Please choose PDF files."); return; }
+  var jobs = pdfs.map(function(f){
+    var rec = {id:uid("f"), chapterId:chapterId, name:f.name, size:f.size,
+               addedAt:Date.now(), blob:f};
+    return putFile(rec).then(function(){
+      fileMeta.push({id:rec.id, chapterId:rec.chapterId, name:rec.name, size:rec.size, addedAt:rec.addedAt});
+    });
+  });
+  Promise.all(jobs).then(function(){
+    view.openChapters[chapterId] = true;
+    render();
+    toast(pdfs.length+" PDF"+(pdfs.length>1?"s":"")+" saved to this chapter.");
+  }).catch(function(){
+    toast("Upload failed — browser storage may be full.");
+  });
+}
+function viewPdf(fid){
+  getFile(fid).then(function(rec){
+    if(!rec){ toast("File not found."); return; }
+    if(viewerUrl) URL.revokeObjectURL(viewerUrl);
+    viewerUrl = URL.createObjectURL(rec.blob);
+    openModal(
+      "<div class='viewer-head'><h3>"+esc(rec.name)+"</h3>"+
+        "<a class='btn btn-sm' href='"+viewerUrl+"' target='_blank' rel='noopener'>"+icon("eye")+"Open in new tab</a>"+
+        "<button class='btn btn-sm' id='v-download'>"+icon("download")+"Download</button>"+
+        "<button class='icon-btn' id='v-close' aria-label='Close viewer'>"+icon("x")+"</button>"+
+      "</div>"+
+      "<iframe class='pdf-frame' src='"+viewerUrl+"' title='"+esc(rec.name)+"'></iframe>"+
+      "<p class='modal-sub' style='margin:12px 0 0'>If the preview does not load on your device, use “Open in new tab”.</p>",
+      true);
+    document.getElementById("v-close").onclick = closeModal;
+    document.getElementById("v-download").onclick = function(){ downloadPdf(fid); };
+  });
+}
+function downloadPdf(fid){
+  getFile(fid).then(function(rec){
+    if(!rec){ toast("File not found."); return; }
+    var url = URL.createObjectURL(rec.blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = rec.name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+  });
+}
+var replaceTargetId = null;
+function replacePdf(fid){
+  replaceTargetId = fid;
+  document.getElementById("replace-input").click();
+}
+document.getElementById("replace-input").addEventListener("change", function(e){
+  var f = e.target.files[0];
+  e.target.value = "";
+  if(!f || !replaceTargetId) return;
+  if(!(f.type === "application/pdf" || /\.pdf$/i.test(f.name))){
+    toast("Please choose a PDF file."); return;
+  }
+  getFile(replaceTargetId).then(function(rec){
+    if(!rec) return;
+    rec.name = f.name; rec.size = f.size; rec.blob = f; rec.addedAt = Date.now();
+    return putFile(rec).then(function(){
+      var meta = fileMeta.filter(function(m){ return m.id === rec.id; })[0];
+      if(meta){ meta.name = rec.name; meta.size = rec.size; meta.addedAt = rec.addedAt; }
+      render(); toast("PDF replaced.");
+    });
+  });
+  replaceTargetId = null;
+});
+function deletePdf(fid){
+  var meta = fileMeta.filter(function(m){ return m.id === fid; })[0];
+  confirmModal("Delete PDF?",
+    "\""+(meta ? meta.name : "This file")+"\" will be permanently deleted from this chapter.",
+    "Delete PDF", function(){
+      deleteFileRecord(fid).then(function(){
+        fileMeta = fileMeta.filter(function(m){ return m.id !== fid; });
+        render(); toast("PDF deleted.");
+      });
+    });
+}
+
+/* ================= Subject form ================= */
+function subjectForm(existing){
+  var isNew = !existing;
+  var color = existing ? existing.color : PALETTE[state.subjects.length % PALETTE.length];
+  var iconKey = existing ? existing.icon : "book";
+  openModal(
+    "<h3>"+(isNew ? "Add subject" : "Edit subject")+"</h3>"+
+    "<p class='modal-sub'>Name it, set the exam date, and pick a color and icon.</p>"+
+    "<div class='field'><label for='sf-name'>Subject name</label>"+
+      "<input type='text' id='sf-name' placeholder='e.g. Introduction to Database Systems' value='"+esc(existing ? existing.name : "")+"'></div>"+
+    "<div class='field'><label for='sf-date'>Exam date <span class='opt'>(4:30–6:30 PM)</span></label>"+
+      "<input type='date' id='sf-date' value='"+(existing ? existing.examDate : "")+"'></div>"+
+    "<div class='field'><label>Color</label><div class='swatches' id='sf-swatches'>"+
+      PALETTE.map(function(c){
+        return "<button type='button' class='swatch"+(c===color?" sel":"")+"' data-color='"+c+"' style='background:"+c+"' aria-label='Color "+c+"'></button>";
+      }).join("")+
+      "<label class='swatch-custom' title='Custom color'>+<input type='color' id='sf-custom' value='"+color+"'></label>"+
+    "</div></div>"+
+    "<div class='field'><label>Icon</label><div class='icon-pick' id='sf-icons'>"+
+      ICON_KEYS.map(function(k){
+        return "<button type='button' data-icon='"+k+"' class='"+(k===iconKey?" sel":"")+"' aria-label='Icon "+k+"'>"+icon(k)+"</button>";
+      }).join("")+
+    "</div></div>"+
+    "<div class='modal-actions'>"+
+      "<button class='btn' id='sf-cancel' type='button'>Cancel</button>"+
+      "<button class='btn btn-primary' id='sf-save' type='button'>"+(isNew ? "Add subject" : "Save changes")+"</button>"+
+    "</div>");
+
+  var chosenColor = color, chosenIcon = iconKey;
+  modalEl.querySelectorAll(".swatch").forEach(function(b){
+    b.onclick = function(){
+      chosenColor = b.getAttribute("data-color");
+      modalEl.querySelectorAll(".swatch").forEach(function(x){ x.classList.remove("sel"); });
+      b.classList.add("sel");
+    };
+  });
+  document.getElementById("sf-custom").addEventListener("input", function(e){
+    chosenColor = e.target.value;
+    modalEl.querySelectorAll(".swatch").forEach(function(x){ x.classList.remove("sel"); });
+  });
+  modalEl.querySelectorAll("#sf-icons button").forEach(function(b){
+    b.onclick = function(){
+      chosenIcon = b.getAttribute("data-icon");
+      modalEl.querySelectorAll("#sf-icons button").forEach(function(x){ x.classList.remove("sel"); });
+      b.classList.add("sel");
+    };
+  });
+  document.getElementById("sf-cancel").onclick = closeModal;
+  document.getElementById("sf-save").onclick = function(){
+    var name = document.getElementById("sf-name").value.trim();
+    var date = document.getElementById("sf-date").value;
+    if(!name){ toast("Give the subject a name."); return; }
+    if(!date){ toast("Pick the exam date."); return; }
+    if(isNew){
+      var maxOrder = state.subjects.reduce(function(m,s){ return Math.max(m,s.order); }, -1);
+      state.subjects.push({id:uid("s"), name:name, examDate:date,
+                           color:chosenColor, icon:chosenIcon, order:maxOrder+1});
+      toast("Subject added.");
+    } else {
+      existing.name = name; existing.examDate = date;
+      existing.color = chosenColor; existing.icon = chosenIcon;
+      toast("Subject updated.");
+    }
+    saveState(); closeModal(); render();
+  };
+}
+
+/* ================= Chapter form ================= */
+function chapterForm(subjectId, existing){
+  var isNew = !existing;
+  var s = subjectById(subjectId);
+  var picked = [];
+  openModal(
+    "<h3>"+(isNew ? "Add chapter / PDF" : "Edit chapter")+"</h3>"+
+    "<p class='modal-sub'>In <b>"+esc(s.name)+"</b> — add as many chapters as you need.</p>"+
+    "<div class='field-row'>"+
+      "<div class='field'><label for='cf-name'>Chapter / file name</label>"+
+        "<input type='text' id='cf-name' placeholder='e.g. Chapter 5 - Normalization' value='"+esc(existing ? existing.name : "")+"'></div>"+
+      "<div class='field'><label for='cf-number'>Chapter number <span class='opt'>(optional)</span></label>"+
+        "<input type='text' id='cf-number' placeholder='e.g. 5' value='"+esc(existing ? existing.number : "")+"'></div>"+
+    "</div>"+
+    "<div class='field'><label for='cf-status'>Study status</label>"+
+      "<select id='cf-status'>"+
+        ["not-started","in-progress","completed"].map(function(v){
+          var sel = existing ? existing.status===v : v==="not-started";
+          return "<option value='"+v+"'"+(sel?" selected":"")+">"+STATUS_LABEL[v]+"</option>";
+        }).join("")+
+      "</select></div>"+
+    "<div class='field'><label for='cf-notes'>Personal notes <span class='opt'>(optional)</span></label>"+
+      "<textarea id='cf-notes' placeholder='Important reminders…'>"+esc(existing ? existing.notes : "")+"</textarea></div>"+
+    "<div class='field'><label>PDF summaries <span class='opt'>(optional, multiple allowed)</span></label>"+
+      "<label class='drop' id='cf-drop'><b>Click to choose PDF files</b><br>or drop them here — they are stored with this chapter."+
+      "<input type='file' id='cf-files' accept='application/pdf,.pdf' multiple hidden></label>"+
+      "<div class='picked-files' id='cf-picked'></div>"+
+    "</div>"+
+    "<div class='modal-actions'>"+
+      "<button class='btn' id='cf-cancel' type='button'>Cancel</button>"+
+      "<button class='btn btn-accent' style='--accent:"+s.color+"' id='cf-save' type='button'>"+(isNew ? "Add chapter" : "Save changes")+"</button>"+
+    "</div>");
+
+  function renderPicked(){
+    document.getElementById("cf-picked").innerHTML = picked.map(function(f, i){
+      return "<div class='picked'>"+icon("file",15)+"<span>"+esc(f.name)+" · "+fmtSize(f.size)+"</span>"+
+        "<button type='button' class='icon-btn' data-pick='"+i+"' aria-label='Remove "+esc(f.name)+"'>"+icon("x")+"</button></div>";
+    }).join("");
+    modalEl.querySelectorAll("[data-pick]").forEach(function(b){
+      b.onclick = function(){
+        picked.splice(Number(b.getAttribute("data-pick")), 1);
+        renderPicked();
+      };
+    });
+  }
+  function addPicked(list){
+    Array.prototype.forEach.call(list, function(f){
+      if(f.type === "application/pdf" || /\.pdf$/i.test(f.name)) picked.push(f);
+      else toast("\""+f.name+"\" is not a PDF — skipped.");
+    });
+    renderPicked();
+  }
+  document.getElementById("cf-files").addEventListener("change", function(e){
+    addPicked(e.target.files);
+    e.target.value = "";
+  });
+  var drop = document.getElementById("cf-drop");
+  drop.addEventListener("dragover", function(e){ e.preventDefault(); drop.style.borderColor = s.color; });
+  drop.addEventListener("dragleave", function(){ drop.style.borderColor = ""; });
+  drop.addEventListener("drop", function(e){
+    e.preventDefault(); drop.style.borderColor = "";
+    addPicked(e.dataTransfer.files);
+  });
+
+  document.getElementById("cf-cancel").onclick = closeModal;
+  document.getElementById("cf-save").onclick = function(){
+    var name = document.getElementById("cf-name").value.trim();
+    if(!name && picked.length) name = picked[0].name.replace(/\.pdf$/i, "");
+    if(!name){ toast("Give the chapter a name (or attach a PDF)."); return; }
+    var number = document.getElementById("cf-number").value.trim();
+    var status = document.getElementById("cf-status").value;
+    var notes = document.getElementById("cf-notes").value;
+    var chapter;
+    if(isNew){
+      var maxOrder = chaptersOf(subjectId).reduce(function(m,c){ return Math.max(m,c.order); }, -1);
+      chapter = {id:uid("c"), subjectId:subjectId, name:name, number:number,
+                 status:"not-started", notes:notes, order:maxOrder+1, completedAt:null};
+      state.chapters.push(chapter);
+    } else {
+      chapter = existing;
+      chapter.name = name; chapter.number = number; chapter.notes = notes;
+    }
+    setChapterStatus(chapter, status);
+    saveState(); closeModal();
+    if(picked.length){
+      addPdfs(chapter.id, picked);
+    } else {
+      render();
+      toast(isNew ? "Chapter added." : "Chapter updated.");
+    }
+  };
+}
+
+/* ================= Export / import backup ================= */
+function blobToBase64(blob){
+  return new Promise(function(resolve, reject){
+    var reader = new FileReader();
+    reader.onload = function(){ resolve(String(reader.result).split(",")[1] || ""); };
+    reader.onerror = reject;
+    reader.readAsDataURL(blob);
+  });
+}
+function base64ToBlob(b64, type){
+  var bin = atob(b64);
+  var bytes = new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++) bytes[i] = bin.charCodeAt(i);
+  return new Blob([bytes], {type:type || "application/pdf"});
+}
+function exportBackup(){
+  toast("Preparing backup…");
+  allFiles().then(function(records){
+    return Promise.all(records.map(function(r){
+      return blobToBase64(r.blob).then(function(b64){
+        return {id:r.id, chapterId:r.chapterId, name:r.name, size:r.size,
+                addedAt:r.addedAt, data:b64};
+      });
+    }));
+  }).then(function(files){
+    var backup = {
+      app:"FINAL PREP", version:1, exportedAt:new Date().toISOString(),
+      state:state, files:files
+    };
+    var blob = new Blob([JSON.stringify(backup)], {type:"application/json"});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "final-prep-backup-"+todayKey()+".json";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+    toast("Backup downloaded — includes your PDF files.");
+  }).catch(function(){
+    toast("Backup failed. Try again.");
+  });
+}
+function importBackup(file){
+  file.text().then(function(text){
+    var backup;
+    try { backup = JSON.parse(text); } catch(e){ toast("That file is not a valid FINAL PREP backup."); return; }
+    if(!backup || backup.app !== "FINAL PREP" || !backup.state ||
+       !Array.isArray(backup.state.subjects) || !Array.isArray(backup.state.chapters)){
+      toast("That file is not a valid FINAL PREP backup.");
+      return;
+    }
+    var fileCount = Array.isArray(backup.files) ? backup.files.length : 0;
+    confirmModal("Restore backup?",
+      "This replaces everything currently in FINAL PREP with the backup: "+
+      backup.state.subjects.length+" subjects, "+backup.state.chapters.length+
+      " chapters and "+fileCount+" PDF files. Export a backup first if you want to keep the current data.",
+      "Restore backup", function(){
+        state = backup.state;
+        if(!Array.isArray(state.activity)) state.activity = [];
+        if(!state.dailyGoal) state.dailyGoal = 3;
+        clearFiles().then(function(){
+          var jobs = (backup.files || []).map(function(f){
+            return putFile({id:f.id, chapterId:f.chapterId, name:f.name,
+                            size:f.size, addedAt:f.addedAt,
+                            blob:base64ToBlob(f.data || "")});
+          });
+          return Promise.all(jobs);
+        }).then(function(){
+          return loadFileMeta();
+        }).then(function(meta){
+          fileMeta = meta;
+          view.subjectId = null; view.openChapters = {};
+          return saveState();
+        }).then(function(){
+          render(); toast("Backup restored.");
+        }).catch(function(){
+          toast("Restore failed — browser storage may be full.");
+        });
+      });
+  }).catch(function(){ toast("Could not read that file."); });
+}
+
+/* ================= Render & boot ================= */
+function render(){
+  if(view.subjectId) renderSubject();
+  else renderDashboard();
+}
+setInterval(function(){
+  var el = document.getElementById("countdown");
+  var nxt = state ? nextExam() : null;
+  if(el && nxt) el.textContent = countdownText(nxt);
+}, 30000);
+
+openDB()
+  .then(loadState)
+  .then(function(saved){
+    if(saved && Array.isArray(saved.subjects) && Array.isArray(saved.chapters)){
+      state = saved;
+      if(!Array.isArray(state.activity)) state.activity = [];
+      if(!state.dailyGoal) state.dailyGoal = 3;
+      return loadFileMeta();
+    }
+    state = seedState();
+    return saveState().then(loadFileMeta);
+  })
+  .then(function(meta){
+    fileMeta = meta || [];
+    render();
+  })
+  .catch(function(err){
+    console.error(err);
+    document.getElementById("app").innerHTML =
+      "<div class='empty' style='margin-top:40px'><h4>Storage unavailable</h4>"+
+      "<p>FINAL PREP needs browser storage (IndexedDB) to save your subjects, chapters and PDFs. "+
+      "Please open it in a regular browser tab — private/incognito mode may block storage.</p></div>";
+  });
+})();
+</script>
+</body>
+</html>
