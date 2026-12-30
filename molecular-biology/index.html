@@ -1,0 +1,299 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Molecular Biology exam practice</title>
+<meta name="claude:search" content="Exam revision quiz covering six molecular biology lectures: DNA structure, replication, mutations and repair, transcription and translation. Answer MCQs, scientific terms and enzyme names, get corrections with Arabic explanations and track scores.">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2fb;--card:#fff;--ink:#171a3a;--mut:#5d6284;--line:#dde1f2;--g:#087f68;--p:#c4305f;--acc:#4f46e5;--on:#fff;--gb:#e0f5ee;--pb:#fde8ee;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1024;--card:#191c36;--ink:#eceefe;--mut:#a4a9cc;--line:#2e335a;--g:#4fd3b0;--p:#ff8fb0;--acc:#a5a0ff;--on:#15163a;--gb:#123a32;--pb:#431d31;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0e1024;--card:#191c36;--ink:#eceefe;--mut:#a4a9cc;--line:#2e335a;--g:#4fd3b0;--p:#ff8fb0;--acc:#a5a0ff;--on:#15163a;--gb:#123a32;--pb:#431d31;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Plus Jakarta Sans",system-ui,sans-serif}
+main{max-width:880px;margin:auto;padding:20px 16px 60px}h1{line-height:1.25;font-size:clamp(1.5rem,5vw,2.1rem);margin:.5em 0}h2{font-size:1.15rem}
+button{font:inherit;font-weight:600;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:9px 18px;cursor:pointer;transition:border-color .15s,transform .15s}
+button:hover{border-color:var(--acc)}button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button.go{background:var(--acc);border-color:var(--acc);color:var(--on);padding:12px 28px}
+.hero{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;background:linear-gradient(120deg,#3730a3,#6d28d9 55%,#be185d);color:#fff;border-radius:28px;padding:26px}.hero h1{margin:0 0 6px}.hero p{margin:0;opacity:.95}
+.ring{width:112px;height:112px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#fff calc(var(--v)*1%),#ffffff40 0)}.ring b{width:88px;height:88px;border-radius:50%;background:#4c1d95;display:grid;place-items:center;font-size:1.4rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px;margin:18px 0}
+.lec{display:flex;flex-direction:column;gap:10px;text-align:left;border-radius:22px;padding:18px}.lec:hover{transform:translateY(-3px)}
+.num{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:var(--acc);color:var(--on);font-weight:800}.lec b{flex:1;font-size:1.08rem;line-height:1.35}
+.mut{color:var(--mut);font-size:.88rem;font-weight:400}progress{appearance:none;-webkit-appearance:none;width:100%;height:8px;border:0;border-radius:9px;overflow:hidden;background:var(--line)}progress::-webkit-progress-bar{background:var(--line)}progress::-webkit-progress-value{background:var(--g)}progress::-moz-progress-bar{background:var(--g)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--on)}
+.q{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin:14px 0}.q>p{margin-top:0;font-weight:600}
+label{display:flex;gap:10px;align-items:flex-start;padding:11px 14px;margin:8px 0;border:1px solid var(--line);border-radius:14px;cursor:pointer}label input{margin-top:6px;accent-color:var(--acc)}label:has(:checked){border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+input[type=text]{width:100%;font:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink)}
+.ok{border:2px solid var(--g)}.no{border:2px solid var(--p)}.fb{border-radius:14px;padding:12px 14px;margin-top:12px;background:var(--gb)}.no .fb{background:var(--pb)}.ar{direction:rtl;text-align:right;unicode-bidi:plaintext}
+.score{font-size:1.1rem;font-weight:700}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><main id="app"></main>
+<script>
+// [name, mcq[[q,[correct,w,w,w],[why each w is wrong],why+remember]], terms[[desc,"answer|alias",why]], enzymes[same]]
+const L=[
+["Nucleic acids and DNA structure",[
+["A nucleotide consists of:",["Sugar + base + phosphate","Sugar + base","Base + phosphate","Sugar + phosphate"],["ده تركيب الـ nucleoside.","ناقص السكر.","ناقص القاعدة."],"Nucleoside = sugar + base، ولما نضيف phosphate يبقى nucleotide."],
+["Which feature belongs to Z-DNA?",["Left-handed helix with one deep groove","Right-handed helix with tilted base pairs","Right-handed helix with a 12 Å major groove","Shorter, wider helix favoured by dehydration"],["الـ tilted base pairs دي صفة A-DNA.","ده B-DNA.","ده A-DNA."],"Z-DNA شمال (left-handed)، الـ phosphates فيه zigzag لأن الوحدة المتكررة dinucleotide."],
+["Which DNA form is favoured by dehydration?",["A-DNA","B-DNA","Z-DNA","Single-stranded DNA"],["B هو الشكل السائد في الظروف الفسيولوجية.","الـ slides ربطت الجفاف بـ A مش Z.","الجفاف هنا بيغير شكل الحلزون، مش بيفكه."],"الـ phosphates في A-DNA بترتبط بمية أقل، فالجفاف يفضّل A."],
+["The number of base pairs per turn in A, B and Z DNA is respectively:",["11, 10.4, 12","10.4, 11, 12","12, 10.4, 11","11, 12, 10.4"],["بدّلت A مع B.","بدّلت A مع Z.","بدّلت B مع Z."],"A = 11، B = 10.4، Z = 12."],
+["The Klenow fragment of DNA polymerase I contains:",["Polymerase and 3′→5′ exonuclease","Polymerase and 5′→3′ exonuclease","Only 5′→3′ exonuclease","All three activities"],["الـ 5′→3′ exonuclease موجود في الـ small fragment.","ده الـ small fragment (36 kd).","الإنزيم الكامل بس هو اللي فيه الثلاثة."],"Large (67 kd) = Klenow = polymerase + proofreading."],
+["Which is NOT required by DNA polymerase I to synthesise DNA?",["The four ribonucleoside triphosphates","A primer with a free 3′-OH","A DNA template","Mg²⁺"],["الـ primer ضروري.","الـ template ضروري.","Mg²⁺ ضروري."],"بيحتاج الأربع deoxynucleotides مش الـ ribonucleotides."],
+["Which statement about DNA polymerase II is correct?",["It participates in repair but is not needed for replication","It synthesises most new DNA","It removes RNA primers","It lacks 3′→5′ exonuclease activity"],["ده Pol III.","ده Pol I.","Pol II و III عندهم 3′→5′ exonuclease."],"Pol III للتخليق، Pol I للـ primer والـ gaps، Pol II للإصلاح."]],
+[["A base joined to a sugar, without phosphate","nucleoside","Sugar + base فقط."],
+["The groove of B-DNA that is about 12 Å wide","major groove|major","الـ minor عرضه 6 Å."],
+["The DNA form in which most bacterial and eukaryotic DNA exists under physiological conditions","B-DNA|B form|B form DNA","Watson–Crick B-DNA."]],
+[["Adds deoxynucleotides, has 3′→5′ and 5′→3′ exonuclease activities, and is a 103 kd monomer.","DNA polymerase I|DNA pol I|polymerase I","Polymerization + proofreading + إزالة الـ RNA primer."],
+["Relaxes supercoiled DNA by cleaving just ONE strand.","topoisomerase I|type I topoisomerase","بيقطع، يمرر، ويلحم شريط واحد."],
+["Cleaves BOTH DNA strands to change supercoiling.","topoisomerase II|type II topoisomerase","Type II = الشريطين."],
+["The multisubunit enzyme that synthesises most of the new DNA.","DNA polymerase III|DNA pol III|polymerase III|DNA polymerase III holoenzyme","ده الإنزيم الأساسي في الـ replication."]]],
+
+["Cell cycle and DNA replication",[
+["DNA is replicated during which phase?",["S phase","G1 phase","G2 phase","M phase"],["G1 للنمو.","G2 للتحضير للانقسام.","M للانقسام نفسه."],"S = synthesis."],
+["Sister chromatids separate and move to opposite ends during:",["Anaphase","Prophase","Metaphase","Telophase"],["Prophase: تكثف DNA واختفاء الغشاء النووي.","Metaphase: الاصطفاف في المنتصف.","Telophase: الغشاء النووي يتكون تاني."],"Anaphase = separate."],
+["OriC 13-mers are easy to melt because they are:",["Rich in A·T base pairs","Rich in G·C base pairs","Made of RNA","Already single-stranded"],["G·C أثبت وأصعب في الفك.","هي DNA.","بتتفك بعد ارتباط البروتينات."],"OriC = 245 bp وفيه ثلاث تكرارات 13-mer غنية بـ A·T."],
+["The DNA polymerase III holoenzyme is much more processive than Pol I. Its processivity is conferred by:",["The β2 and τ2 subunits","The α subunit","The ε subunit","The σ subunit"],["α هو الـ polymerase.","ε هو الـ proofreading.","σ تابع لـ RNA polymerase."],"α للبلمرة، ε للمراجعة، β2 و τ2 للـ processivity."],
+["In the Meselson and Stahl experiment, the winning model was:",["Semiconservative","Conservative","Dispersive","Discontinuous"],["Conservative: الشريطين القدام مع بعض.","Dispersive: قطع قديمة وجديدة مختلطة.","دي مش من النماذج الثلاثة."],"كل جزيء ابن فيه شريط قديم وشريط جديد."],
+["Which DNA has the highest melting temperature?",["DNA rich in G·C pairs","DNA rich in A·T pairs","DNA rich in A·U pairs","All DNA melts at the same temperature"],["A·T أقل ثباتًا.","DNA مفيهوش U عادة.","Tm بيعتمد على تركيب القواعد."],"G·C أكتر = Tm أعلى."],
+["Which histones are very lysine-rich and most variable between species?",["H1","H3 and H4","H2A and H2B","All core histones"],["دول Arg-rich ومحفوظين.","دول Lys-rich قليلًا.","الـ core هم H2A و H2B و H3 و H4، مش H1."],"H1 = very Lys rich, most variable."]],
+[["Short DNA fragments made on the lagging strand","Okazaki fragments|Okazaki fragment","الـ lagging بيتعمل على هيئة قطع."],
+["Increase in absorbance at 260 nm when DNA melts","hyperchromism|hyperchromicity|hyperchromic effect","بسبب unstacking للقواعد."],
+["Reassociation of separated DNA strands on cooling below Tm","annealing|renaturation","عكس الـ melting."],
+["DNA wound around a collection of histone molecules","nucleosome|nucleosomes","وحدة تنظيم الـ chromatin."],
+["The one-step process of cell division in prokaryotes","binary fission","Eukaryotes عندهم mitosis و cytokinesis."]],
+[["Unwinds double-helical DNA using ATP (DnaB protein).","helicase|DNA helicase|DnaB|DnaB helicase","بيفك الحلزون عند الـ fork."],
+["Synthesises the short RNA primer.","primase|DNA primase","هو RNA polymerase."],
+["Removes the RNA primer by 5′→3′ exonuclease activity and fills the gap.","DNA polymerase I|DNA pol I|polymerase I","Pol I = erase and fill."],
+["Joins the ends of DNA fragments.","DNA ligase|ligase","بيقفل الـ nick."],
+["Introduces negative supercoils into DNA.","DNA gyrase|gyrase","من جدول بروتينات replication في E. coli."]]],
+
+["DNA mutations and repair",[
+["A transversion is the replacement of:",["A purine by a pyrimidine, or the reverse","A purine by the other purine","A pyrimidine by the other pyrimidine","One base pair by two base pairs"],["ده transition.","ده transition برضه.","ده مش substitution، أقرب لـ insertion."],"Transition: نفس النوع. Transversion: النوع يتغير."],
+["5-Bromouracil is an analog of thymine. It leads to transitions because it occasionally pairs with:",["Guanine","Cytosine","Thymine","Uracil"],["ده مش الاقتران المذكور له.","هو نفسه شبيه T.","مش الاقتران المذكور."],"طبيعيًا بيقترن بـ A وأحيانًا بـ G."],
+["Nitrous acid deaminates adenine to:",["Hypoxanthine","Xanthine","Uracil","Thymine"],["Xanthine بييجي من guanine.","Uracil بييجي من cytosine.","مش ناتج deamination للـ adenine."],"A→hypoxanthine، C→U، G→xanthine."],
+["Hydroxylamine (NH2OH) reacts mainly with:",["Cytosine","Adenine","Guanine","Thymine"],["مش هدفه.","الـ G·C بيتغير، لكن التفاعل مع C.","مش هدفه."],"المعدَّل من C يقترن بـ A، فيحصل G·C → A·T في اتجاه واحد."],
+["Why does thymine in DNA (instead of uracil) help repair?",["A uracil in DNA can be recognised as deaminated cytosine","Thymine cannot form dimers","Uracil cannot pair with adenine","Thymine prevents all mutations"],["الـ thymine dimer مشهور جدًا.","U بيقترن بـ A.","مفيش قاعدة بتمنع كل الطفرات."],"أي U في DNA يعتبر خطأ ويتشال."],
+["In E. coli MutHLS mismatch repair, which protein recognises the mismatch?",["MutS","MutH","MutL","Photolyase"],["MutH هو اللي بيقطع.","MutL بيربط بين MutS و MutH.","خاص بالـ pyrimidine dimers."],"MutS يتعرف، MutL يوصل، MutH يقطع الشريط الجديد غير الـ methylated."]],
+[["Replacement of a purine by the other purine or a pyrimidine by the other","transition|transition mutation","نفس نوع القاعدة."],
+["Compounds such as 5-bromouracil and 2-aminopurine that are incorporated into DNA","base analogs|base analogues|base analog|base analogue","بتسبب transitions."],
+["Repair type that first removes the damaged base","base excision repair|BER","بيبدأ بـ DNA glycosylase."]],
+[["Uses light energy to split a pyrimidine dimer.","DNA photolyase|photolyase|photoreactivating enzyme","Photoreactivation: يرجّع القواعد الأصلية."],
+["Removes a damaged base by cleaving the N-glycosyl bond.","DNA glycosylase|glycosylase|DNA glycosidase|uracil DNA glycosylase","متخصص لكل نوع تلف."],
+["Cleaves the phosphodiester bond near an apurinic or apyrimidinic site.","AP endonuclease","بيقطع على ناحية 5′ أو 3′ من الموقع."],
+["Excises a 12-nucleotide fragment containing a pyrimidine dimer.","uvrABC excinuclease|excinuclease|uvrABC|uvrABC endonuclease","من رسمة nucleotide excision."],
+["Seals the gap after repair synthesis.","DNA ligase|ligase","آخر خطوة."]]],
+
+["Transcription in eukaryotes",[
+["RNA polymerase I is located in the:",["Nucleolus","Nucleoplasm","Cytoplasm","Mitochondria"],["دي مكان Pol II و III.","النسخ هنا في النواة.","مش مكانه."],"Pol I في الـ nucleolus وبينسخ 28S و 18S و 5.8S."],
+["The TATA box is located at about:",["−30","−75","−90","+30"],["ده الـ CAAT box.","ده الـ GC box.","هو قبل بداية النسخ."],"TATA −30، CAAT −75، GC −90."],
+["Which statement about enhancers is correct?",["They can act upstream or downstream, thousands of bp away","They are always at −30","They specify the exact start site","They are removed by splicing"],["ده TATA box.","دي وظيفة الـ core promoter.","هي تتابعات DNA مش introns."],"Enhancers لازمة لأقصى نسخ."],
+["Eukaryotic mRNA differs from prokaryotic mRNA because it is:",["Monocistronic and processed before translation","Polycistronic","Used without modification","Translated while still being transcribed"],["دي صفة prokaryotes.","دي صفة prokaryotes.","الـ coupling في prokaryotes."],"Eukaryotes: processing ثم خروج من النواة، وبروتين واحد لكل mRNA."],
+["Introns typically begin and end with:",["5′-GU … AG-3′","5′-AG … GU-3′","5′-AAU … AAA-3′","5′-CCA … UAA-3′"],["الترتيب معكوس.","AAUAAA إشارة poly(A).","CCA خاص بـ tRNA."],"GU في البداية و AG في النهاية."],
+["Which snRNP binds the branch-point sequence?",["U2","U1","U4","U5"],["U1 بيرتبط بالـ 5′ splice site.","U4 بينفصل لتنشيط الـ spliceosome.","U5 بينضم مع U4/U6."],"U1 = 5′ site، U2 = branch point."],
+["A mammalian 80S ribosome consists of:",["60S and 40S","50S and 30S","60S and 30S","50S and 40S"],["دي 70S بتاعة prokaryotes.","خلط.","خلط."],"وحدات S مش بتتجمع حسابيًا."],
+["Which rRNA is transcribed by RNA polymerase III?",["5S","18S","28S","5.8S"],["Pol I.","Pol I.","Pol I."],"Pol III: tRNA و 5S rRNA وباقي snRNA."]],
+[["The sequences that are expressed and remain in mature mRNA","exon|exons","الـ introns هي اللي بتتشال."],
+["Catalytic RNA molecules","ribozyme|ribozymes","اكتشافها من self-splicing."],
+["Addition, deletion or chemical alteration of bases so mRNA no longer matches its DNA","RNA editing","زي C-to-U في apolipoprotein B."],
+["Complex of snRNPs that removes introns from pre-mRNA","spliceosome|spliceosomes","بيعمل lariat ويلحم الـ exons."]],
+[["Transcribes mRNA and some snRNAs.","RNA polymerase II|RNA pol II|polymerase II","II = mRNA."],
+["Transcribes the 18S, 5.8S and 28S rRNA genes.","RNA polymerase I|RNA pol I|polymerase I","I = rRNA الكبيرة."],
+["Transcribes tRNA and 5S rRNA.","RNA polymerase III|RNA pol III|polymerase III","III = الصغيرة."],
+["Adds 7-methylguanosine to the 5′ end using a 5′-to-5′ linkage.","capping enzyme|guanylyltransferase|guanylyl transferase","الـ cap لازم لارتباط الريبوسوم."],
+["Adds A nucleotides to the 3′ end using ATP.","poly(A) polymerase|polyA polymerase|PAP","يعمل poly(A) tail."],
+["Completes tRNA splicing by joining the pieces after the endonuclease cut.","RNA ligase","Endonuclease يقطع و RNA ligase يلحم."]]],
+
+["Protein synthesis and translation",[
+["The first step of amino acid activation forms:",["Aminoacyl adenylate (aminoacyl-AMP)","Aminoacyl-tRNA","A peptide bond","Formylmethionine"],["ده ناتج الخطوة الثانية.","بيتكون على الريبوسوم.","ده تعديل للـ Met على tRNAf."],"Amino acid + ATP → aminoacyl-AMP، ثم النقل إلى tRNA."],
+["The activated amino acid is attached to:",["The adenosine at the 3′ CCA end","The anticodon loop","The 5′ pG end","The DHU loop"],["الـ anticodon بيقرأ الـ codon بس.","الـ 5′ عليه phosphate.","غني بـ dihydrouracil، مش موقع الارتباط."],"Acceptor stem: CCA-3′."],
+["Protein synthesis in bacteria starts with:",["N-formylmethionine","Free methionine","Methionine carried by tRNAm","Any amino acid"],["الـ free Met مش هو البادئ.","tRNAm للمواقع الداخلية.","البداية محددة."],"tRNAf يحمل fMet للبدء."],
+["The E. coli 30S subunit contains:",["16S rRNA and 21 proteins","23S and 5S rRNA and 34 proteins","18S rRNA and 21 proteins","16S rRNA and 34 proteins"],["ده 50S.","18S في eukaryotes.","34 عدد بروتينات 50S."],"حسب المحاضرة دي: 30S = 21 بروتين + 16S."],
+["The anticodon that pairs with the start codon AUG is shown as:",["UAC","AUG","TAC","UAG"],["ده الـ codon نفسه.","RNA مفيهوش T.","UAG stop codon."],"tRNA anticodon UAC يقترن بـ AUG."],
+["Translation ends when the ribosome reaches:",["A stop codon","The poly(A) tail","An anticodon","A promoter"],["مش إشارة الإنهاء.","الـ anticodon على tRNA.","الـ promoter للنسخ."],"Stop codon = انتهاء الـ polypeptide."]],
+[["A group of ribosomes bound to one mRNA molecule","polysome|polyribosome|polysomes","بيزود كفاءة الترجمة."],
+["The three-base sequence on tRNA that pairs with mRNA","anticodon","الـ codon على mRNA."],
+["A three-base unit on mRNA read during translation","codon","الريبوسوم يتحرك codon كل مرة."]],
+[["Attaches a specific amino acid to its tRNA (activating enzyme).","aminoacyl tRNA synthetase|tRNA synthetase|activating enzyme|aminoacyl tRNA synthase","بيعمل activation ثم transfer."],
+["Forms the peptide bond between amino acids on the ribosome.","peptidyl transferase","يربط الحمض في P مع اللي في A."],
+["Formylates the methionine attached to tRNAf using N10-formyltetrahydrofolate.","transformylase|methionyl tRNA transformylase|formyltransferase|methionyl tRNA formyltransferase","لا يعمل على free Met ولا Met-tRNAm."],
+["Joins mRNA nucleotides into a strand complementary to the gene.","RNA polymerase","أول خطوة: transcription."]]],
+
+["Transcription in prokaryotes",[
+["The subunit composition of E. coli RNA polymerase holoenzyme is:",["α2ββ′σ","α2ββ′","αβσ2","α2β2σ"],["ده الـ core enzyme.","التركيب غلط.","فيه β واحدة و β′ واحدة."],"Holoenzyme = core + σ."],
+["Which subunit binds the DNA template?",["β′","β","α","σ"],["β بيرتبط بالـ ribonucleotides.","σ بيرتبط بالـ regulatory proteins حسب المحاضرة.","σ وظيفته الأساسية إيجاد الـ promoter."],"β′ = template، β = substrates."],
+["How does transcription differ from DNA replication?",["It needs no primer","It proceeds 3′→5′","It proofreads more accurately","It needs a DNA ligase for elongation"],["النمو 5′→3′.","RNA polymerase مفيهوش nuclease.","مش محتاج."],"RNA يبدأ de novo ودقته أقل من replication."],
+["The 5′ end of a new RNA chain usually starts with:",["pppG or pppA","pppC or pppU","A 7-methylguanosine cap","An RNA primer"],["البداية بـ purine.","الـ cap في eukaryotes.","مفيش primer."],"pppG أو pppA."],
+["The simplest termination signal is:",["A palindromic GC-rich region followed by an AT-rich region","A poly(A) consensus AAUAAA","The −10 sequence","A TATA box at −30"],["دي في eukaryotes.","ده promoter.","ده promoter في eukaryotes."],"الـ transcript بيكون self-complementary."],
+["If the coding strand is 5′-ATGC-3′, the RNA transcript is:",["5′-AUGC-3′","5′-UACG-3′","5′-GCAU-3′","5′-ATGC-3′"],["ده مكمل للـ coding strand.","ده بترتيب معكوس ومكمل.","RNA فيه U مش T."],"RNA = نفس الـ coding strand مع U بدل T."]],
+[["The strand complementary to the RNA transcript","template strand|template|antisense strand|antisense","Antisense (−)."],
+["The strand with the same sequence as the RNA except T for U","coding strand|sense strand|coding|sense","Sense (+)."],
+["The region containing RNA polymerase, DNA and the nascent RNA","transcription bubble","DNA مفكوك موضعيًا."],
+["DNA sites where transcription starts, containing the −10 and −35 sequences","promoter|promoters|promoter site|promoter sites","بيتعرف عليها σ."]],
+[["The complete E. coli enzyme (α2ββ′σ) that can initiate at promoters.","RNA polymerase holoenzyme|holoenzyme","σ يساعد على البدء."],
+["The form left after σ dissociates; it carries on elongation.","core enzyme|RNA polymerase core enzyme|core RNA polymerase","يرتبط بالـ template أقوى."]]]
+];
+const A=(l,m,t,e)=>{m.trim().split("\n").forEach(r=>{const[q,o,n,x]=r.split("@");L[l][1].push([q,o.split("~"),n.split("~"),x])});[t,e].forEach((b,k)=>(b.trim()?b.trim().split("\n"):[]).forEach(r=>L[l][k+2].push(r.split("@"))))};
+A(0,`
+Which base is found in RNA but not in DNA?@Uracil~Thymine~Cytosine~Adenine@ده في DNA.~موجود في الاتنين.~موجود في الاتنين.@RNA فيه U بدل T.
+Which are the purines?@Adenine and guanine~Cytosine and thymine~Cytosine and uracil~Adenine and thymine@دول pyrimidines.~دول pyrimidines.~T من الـ pyrimidines.@Purines = A و G.
+In the Watson–Crick model, which parts lie on the outside of the helix?@Phosphate and deoxyribose~Purine bases~Pyrimidine bases~Base pairs@القواعد جوه.~القواعد جوه.~أزواج القواعد جوه.@العمود الفقري بره والقواعد جوه.
+The minor groove of B-DNA is about:@6 Å wide~12 Å wide~3.4 Å wide~23.7 Å wide@ده الـ major.~ده الـ rise لكل bp.~ده قطر الحلزون.@Major 12، minor 6.
+Which DNA is the widest?@A-DNA~B-DNA~Z-DNA~All are equal@B متوسط.~Z أرفع واحد.~أقطارهم مختلفة.@A أعرض وأقصر، Z أرفع.
+Type II topoisomerases differ from type I because they:@Cleave both DNA strands~Cleave one strand only~Cannot reseal DNA~Synthesise primers@ده type I.~الاتنين بيلحموا القطع.~دي primase.@I شريط، II شريطين.
+The 5′→3′ exonuclease activity of DNA polymerase I requires the cleaved bond to be:@In a double-helical region~In a single-stranded region~At an unpaired 3′ end~In an RNA loop@لازم double helix.~ده الـ 3′→5′.~مش شرط المحاضرة.@5′→3′ بيشتغل في منطقة مزدوجة.
+DNA polymerase I forms about how many bonds before dissociating?@20~245~10~Many thousands@ده طول OriC.~ده عدد أنواع سلاسل Pol III.~دي Pol III.@Pol I moderately processive (حوالي 20).`,`
+Sugar + base + phosphate@nucleotide@الوحدة البنائية للـ nucleic acid.
+The sugar found in DNA@deoxyribose|2 deoxyribose|2-deoxyribose@RNA فيه ribose.
+The left-handed form of DNA@Z-DNA|Z form|Z form DNA@اسمه من الـ zigzag.
+The right-handed, wider and shorter form with tilted base pairs@A-DNA|A form|A form DNA@بيفضله الجفاف.
+The large 67 kd proteolytic fragment of DNA polymerase I@Klenow fragment|Klenow|large fragment@فيه polymerase و 3′→5′.
+The 3′→5′ exonuclease function that removes mismatched nucleotides@proofreading|proof reading@بيزود دقة الـ replication.
+The ability of an enzyme to add many nucleotides before releasing its template@processivity@Pol III أعلى من Pol I.`,`
+DNA polymerase that participates in DNA repair but is not needed for replication.@DNA polymerase II|DNA pol II|polymerase II@Pol II للإصلاح.
+Enzymes used to split DNA polymerase I into a small and a large fragment.@proteases|protease|proteinase@بيقسموه 36 و 67 kd.
+The activity that hydrolyses unpaired nucleotides one at a time at the 3′ end.@3′→5′ exonuclease|3 to 5 exonuclease|exonuclease@مراجعة ثانية لاقتران القواعد.`);
+
+A(1,`
+Cell division in prokaryotes is called:@Binary fission~Mitosis~Cytokinesis~Meiosis@للـ eukaryotes.~تقسيم السيتوبلازم.~مش المذكور.@خطوة واحدة.
+Interphase consists of:@G1, S and G2~G1, S and M~Prophase and metaphase~Mitosis and cytokinesis@M مش من interphase.~دي مراحل mitosis.~دي M phase.@G1 → S → G2.
+The nuclear envelope breaks down during:@Prophase~Metaphase~Anaphase~Telophase@اصطفاف.~انفصال.~بيتكون تاني.@Prophase: تكثف وبداية spindle.
+Chromosomes line up at the cell centre in:@Metaphase~Prophase~Anaphase~Telophase@تكثف.~انفصال.~تفكك.@Metaphase = middle.
+The length of OriC in E. coli is:@245 bp~13 bp~11 bp~413 bp@طول التكرار الواحد.~عدد مرات GATC.~intron الـ Tetrahymena.@OriC = 245 bp.
+Which protein binds four sites on OriC to initiate unwinding?@DnaA~DnaB~DnaC~SSB@هو helicase.~بيساعد DnaA.~بيثبت المفرد.@DnaA يبدأ.
+The leading strand is synthesised:@Continuously in 5′→3′~As Okazaki fragments~In 3′→5′ direction~Without a template@ده lagging.~كل التخليق 5′→3′.~لازم template.@Leading مستمر.
+DNA melting is monitored by absorbance at:@260 nm~280 nm~245 nm~200 nm@مش المذكور.~ده طول OriC.~مش المذكور.@260 nm ويزيد مع الفك.`,`
+The period between two cell divisions@interphase@G1 و S و G2.
+Division of the cytoplasm@cytokinesis@بيكمل M phase.
+Temperature at which half of the helical structure is lost@melting temperature|Tm@بيزيد مع G·C.
+The replication model in which each daughter has one old and one new strand@semiconservative|semi conservative model|semiconservative model@Meselson–Stahl.
+Small basic proteins around which DNA is wound@histones|histone@في الـ chromatin.`,`
+The enzyme that synthesises DNA with processivity of many thousands of bonds.@DNA polymerase III holoenzyme|DNA polymerase III|DNA pol III|polymerase III@asymmetric dimer.
+The ε subunit activity of Pol III that proofreads.@3′→5′ exonuclease|3 to 5 exonuclease|exonuclease@α للبلمرة و ε للمراجعة.`);
+
+A(2,`
+The most common type of mutation is:@Base-pair substitution~Deletion~Insertion~Inversion@مش الأشيع.~مش الأشيع.~مش مذكور.@Substitution.
+Cytosine is deaminated to:@Uracil~Hypoxanthine~Xanthine~Thymine@من adenine.~من guanine.~مش ناتج nitrous acid.@C → U.
+Guanine is deaminated to:@Xanthine~Hypoxanthine~Uracil~Adenine@من adenine.~من cytosine.~مش ناتج.@G → X ويفضل يقترن بـ C.
+Hypoxanthine pairs with:@Cytosine~Thymine~Adenine~Uracil@ده اقتران A الأصلي.~مش المذكور.~مش المذكور.@ده سبب الطفرة.
+2-Aminopurine is a:@Base analog~Deaminating agent~Repair enzyme~DNA glycosylase@ده nitrous acid.~مش إنزيم.~مش إنزيم.@بيدخل في DNA ويعمل transition.
+DNA photolyase repairs dimers using:@Light energy~ATP hydrolysis only~A new DNA segment~An RNA primer@مش المصدر.~ده excision repair.~مش محتاج.@Photoreactivation.
+DNA glycosylases cleave:@N-glycosyl bonds~Phosphodiester bonds~Hydrogen bonds~Peptide bonds@دي AP endonuclease.~مش وظيفتهم.~في البروتين.@يشيلوا القاعدة بس.
+In MutHLS repair, the parental strand is identified by:@Methylation~Its RNA primer~Thymine dimers~Its length@مش العلامة.~ده تلف.~مش معيار.@الشريط القديم عليه CH3.
+Which protein cleaves the daughter strand in mismatch repair?@MutH~MutS~MutL~SSB@بيتعرف.~بيربط.~مش القاطع.@MutH cleavage.`,`
+Replacement of a purine by a pyrimidine or the reverse@transversion|transversion mutation@النوع يتغير.
+Loss of one or more base pairs@deletion|deletion mutation@عكسها insertion.
+Addition of one or more base pairs@insertion|insertion mutation@عكسها deletion.
+A highly specific mutagen that reacts with cytosine@hydroxylamine|NH2OH@G·C → A·T.
+A mutagen that oxidatively deaminates bases@nitrous acid@A و C و G.
+Light-driven splitting of pyrimidine dimers@photoreactivation|photo reactivation|photoreactivating@بواسطة photolyase.
+Repair system that corrects mispaired bases after replication in E. coli@mismatch repair|MutHLS|MutHLS system@S و L و H.`,`
+Fills in the replaced DNA segment in base-excision repair.@DNA polymerase I|DNA pol I|polymerase I@بعده ligase.
+Cuts the unmethylated daughter strand in the Mut system.@MutH|MutH endonuclease@بيتنشط مع MutS و MutL.
+Removes uracil from DNA by cleaving its glycosyl bond.@uracil DNA glycosylase|uracil glycosylase|uracil DNA glycosidase@بيصلح deaminated C.`);
+
+A(3,`
+The CTD of RNA polymerase II contains repeats of:@YSPTSPS~TATAAAA~GGGCGG~AAUAAA@TATA box.~GC box.~poly(A) signal.@CTD بيتنظم بالـ phosphorylation.
+The consensus sequence of the GC box is:@GGGCGG~TATAAAA~CAAT~AAUAAA@TATA.~ده CAAT box.~poly(A).@GC box عند −90.
+The 5′ cap is used for:@Ribosome binding at translation initiation~Removing introns~Adding the poly(A) tail~Ending transcription@ده spliceosome.~ده PAP.~مش وظيفته.@Cap = m7G.
+The poly(A) consensus sequence is:@AAUAAA~TATAAAA~GGGCGG~YSPTSPS@ده DNA promoter.~GC box.~تتابع أحماض أمينية.@CPSF وغيره يقطعوا.
+Which intron can self-splice?@Group I intron~All pre-mRNA introns~tRNA introns in yeast~No intron@محتاجة spliceosome.~محتاجة endonuclease و ligase.~group I بيقدر.@Tom Cech، Tetrahymena.
+The E. coli 16S rRNA belongs to which subunit?@30S~50S~40S~60S@فيه 23S و 5S.~eukaryotes.~eukaryotes.@16S في الصغيرة.
+tRNA genes and 5S rRNA genes usually have promoters:@Inside the transcribed sequence~Far downstream~At −75 only~In introns only@مش downstream.~ده CAAT في Pol II.~مش المكان.@Internal control regions.`,`
+Non-coding sequences removed from pre-mRNA@intron|introns|intervening sequences@الـ exons بتفضل.
+Proteins needed with RNA polymerase to initiate at the core promoter@general transcription factors|general transcription factor|GTF|GTFs@زي TFIID.
+The loop structure formed by an excised intron@lariat|RNA lariat|intron lariat@عند branch point.
+mRNA that encodes only one protein@monocistronic|monocistronic mRNA@eukaryotes.
+Genes used in all cell types for basic functions@housekeeping genes|housekeeping|house keeping genes@زي actin.
+Sequences far from the start site required for maximal transcription@enhancers|enhancer@upstream أو downstream.`,`
+Cleave the E. coli pre-rRNA transcript to release rRNAs.@RNases|RNase|ribonuclease|ribonucleases@من pre-rRNA واحد.
+Removes an intron from yeast pre-tRNA by cutting it.@specific endonuclease|endonuclease|tRNA endonuclease|splicing endonuclease@وبعده RNA ligase.`);
+
+A(4,`
+A tRNA chain contains about:@73–93 ribonucleotides~20–30 ribonucleotides~245 ribonucleotides~1542 ribonucleotides@قصير جدًا.~مش المدى.~ده 16S rRNA.@حوالي 25 kd.
+Which loop contains several dihydrouracil residues?@DHU loop~TψC loop~Anticodon loop~Extra arm@فيه ribothymine و pseudouracil.~للاقتران مع codon.~طولها متغير.@DHU = dihydrouracil.
+The 5′ terminal residue of tRNA is usually:@pG~pA~CCA~AUG@مش المعتاد.~دي نهاية 3′.~start codon.@5′ phosphorylated.
+The mass fraction of ribosomes in a bacterial cell is nearly:@One fourth~One half~One tenth~Three fourths@أكبر من الصح.~أقل.~أكبر.@حوالي 20,000 ribosomes.
+Which protein is common to both E. coli subunits?@S20 (identical to L26)~L7~L12~S1@في الكبيرة.~في الكبيرة.~في الصغيرة بس.@S20 = L26.
+In prokaryotes, translation and transcription are:@Coupled in space and time~Separated by the nucleus~Never simultaneous~Both nuclear@دي eukaryotes.~بيحصلوا مع بعض.~مفيش nucleus.@coupled.
+mRNA is translated in which direction?@5′→3′~3′→5′~Both directions~From the middle outward@عكس الصح.~اتجاه واحد.~مش صحيح.@5′→3′.
+The formyl donor in Met-tRNAf formylation is:@N10-formyltetrahydrofolate~ATP~GTP~Free formylmethionine@للتنشيط.~مش مانح formyl.~مش المانح.@بواسطة transformylase.
+The mRNA attaches first to the:@Small ribosomal subunit~Large ribosomal subunit~tRNA anticodon loop only~Nuclear pore@مش أولًا.~بييجي بعدين.~للخروج بس.@Small subunit أولًا.`,`
+The amino acid that initiates bacterial protein synthesis@N-formylmethionine|formylmethionine|fMet@على tRNAf.
+The ribosomal site holding the first (initiator) tRNA@P site|P|peptidyl site|position P@A للي جاي.
+The ribosomal site where the incoming tRNA binds@A site|A|aminoacyl site|position A@بعدها يتحرك لـ P.
+The tRNA region carrying the CCA end@acceptor stem|acceptor arm@موقع الحمض الأميني.
+The intermediate formed from an amino acid and ATP@aminoacyl adenylate|aminoacyl AMP@أول خطوة.
+The bond joining amino acids in a polypeptide@peptide bond|peptide@peptidyl transferase.
+The initiator tRNA of bacteria@tRNAf|tRNA f|initiator tRNA|formylmethionyl tRNA@غير tRNAm.`,``);
+
+A(5,`
+The σ subunit:@Finds the promoter then dissociates~Stays until termination~Binds the DNA template~Binds ribonucleotide substrates@بينفصل.~ده β′.~ده β.@σ للبدء بس.
+RNA polymerase unwinds about:@17 bp (1.6 turns)~245 bp~10.4 bp (1 turn)~1000 bp@OriC.~ده لفة B-DNA.~كتير جدًا.@تقريبًا لفتين.
+Which describes the processivity of RNA polymerase?@One enzyme molecule makes the whole transcript~It releases after 20 bonds~It needs many enzymes per transcript~It needs a primer@دي DNA Pol I.~إنزيم واحد.~مش محتاج.@Totally processive.
+The fidelity of transcription is lower because RNA polymerase:@Lacks nuclease activity~Lacks a template~Synthesises 3′→5′~Has no β subunit@ليه template.~5′→3′.~عنده β.@مفيش proofreading.
+The elongation phase begins after:@The first phosphodiester bond forms~The RNA-DNA hybrid dissociates~The hairpin forms~CCA addition@ده termination.~ده termination.~processing.@وبعدها σ يسيب.
+Which happens during termination?@The melted DNA rewinds~σ finds the promoter~A primer is removed~A cap is added@ده initiation.~مفيش primer.~eukaryotes.@ويتحرر RNA polymerase.
+Which prokaryotic RNA usually undergoes little or no modification?@mRNA~tRNA~rRNA~All are heavily modified@بيتقطع ويتعدل.~بيتقطع ويتعدل.~mRNA لأ.@وبيترجم أثناء نسخه.
+Which unusual bases are found in tRNA?@Ribothymidylate and pseudouridylate~Hypoxanthine and xanthine only~5-bromouracil~2-aminopurine@نواتج deamination.~mutagen.~mutagen.@في كل tRNA.
+Which motifs are found upstream of the start site?@−10 and −35 sequences~−30 and −75 boxes only~GU and AG~AAUAAA and poly(A)@eukaryotes.~splicing.~eukaryotic 3′ end.@على الـ 5′ side.`,`
+The subunit that helps initiate and finds promoter sites@sigma|σ|sigma subunit|sigma factor@ينفصل بعد البدء.
+The subunit that binds the DNA template@β′|beta prime|beta prime subunit@الشرطة مهمة.
+The subunit that binds ribonucleotide substrates@β|beta|beta subunit@غير β′.
+The bond formed between ribonucleotides in RNA@phosphodiester bond|phosphodiester@5′→3′.
+The stage of RNA synthesis in which the chain grows after the first bond@elongation@بعد initiation.
+The final stage in which the RNA-DNA hybrid dissociates@termination@GC palindrome ثم AT.`,``);
+const S=["MCQ","Scientific term","Enzyme name"],KEY="mbx1",$=document.getElementById("app");
+let st={};try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const rec=(l,s)=>st[l+"-"+s]||(st[l+"-"+s]={a:{},done:false});
+const items=(l,s)=>L[l][s+1];
+L.forEach((x,l)=>[0,1,2].forEach(s=>{const r=st[l+"-"+s];if(r&&r.done&&r.n!==items(l,s).length)r.done=false}));
+const norm=x=>String(x||"").toLowerCase().replace(/α/g,"alpha").replace(/β[′']/g,"betaprime").replace(/β/g,"beta").replace(/σ/g,"sigma").replace(/ε/g,"epsilon").replace(/[^a-z0-9]/g,"").replace(/^(the|an)/,"");
+function near(a,b){if(Math.abs(a.length-b.length)>1)return false;let i=0;while(i<a.length&&a[i]===b[i])i++;return a.slice(i+1)===b.slice(i+1)||a.slice(i)===b.slice(i+1)||a.slice(i+1)===b.slice(i)}
+function match(x,key){const u=norm(x);return key.split("|").some(k=>{k=norm(k);const t=u.replace(/(i{1,3}|[123])$/,m=>({1:"i",2:"ii",3:"iii"}[m]||m));
+return u===k||t===k||(k.length>=9&&!/nucleos|nucleot|polymerase|topoisomerase|i$|\d/.test(k)&&near(u,k))})}
+const order=(l,i)=>{const p=(i*3+l+(i>>2))%4,o=[1,2,3];o.splice(p,0,0);return o};
+const right=(l,s,i)=>{const a=rec(l,s).a[i],q=items(l,s)[i];return s?match(a,q[1]):a===0};
+function score(l,s){const n=items(l,s).length;let c=0;for(let i=0;i<n;i++)if(right(l,s,i))c++;return[c,n]}
+function total(ls){let c=0,n=0,d=0,all=0;ls.forEach(l=>[0,1,2].forEach(s=>{all++;if(rec(l,s).done){const r=score(l,s);c+=r[0];n+=r[1];d++}}));return{c,n,d,all}}
+const pct=(c,n)=>n?Math.round(c/n*100)+"%":"–";
+const line=(c,n)=>`Total ${n}, correct ${c}, incorrect ${n-c}, score ${c}/${n} (${pct(c,n)})`;
+const el=(h)=>{$.innerHTML=h};
+let view={p:"home"};
+function fb(l,s,i){const q=items(l,s)[i],a=rec(l,s).a[i],ok=right(l,s,i);
+if(ok)return`<div class="fb">✓ Correct${s?`: <b>${q[1].split("|")[0]}</b>`:""}<div class="ar">${s?q[2]:q[3]}</div></div>`;
+const ans=s?q[1].split("|")[0]:q[1][0];
+const why=s?(a&&a.trim()?"إجابتك مش المصطلح اللي ينطبق على الوصف ده.":"سبت السؤال من غير إجابة."):(a===undefined?"سبت السؤال من غير إجابة.":q[2][a-1]);
+return`<div class="fb">✗ Correct answer: <b>${ans}</b><div class="ar"><b>ليه إجابتك غلط:</b> ${why}</div><div class="ar"><b>${s?"الوظيفة / ":""}ليه الصح والنقطة المهمة:</b> ${s?"الوصف المطلوب ينطبق على "+`<bdi>${ans}</bdi>. `+q[2]:q[3]}</div></div>`}
+const esc=x=>String(x||"").replace(/[&<>"]/g,c=>"&#"+c.charCodeAt(0)+";");
+function card(l,s,i,n){const q=items(l,s)[i],r=rec(l,s),a=r.a[i],locked=r.done;
+let body=s?`<input type="text" data-i="${i}" value="${esc(a)}" placeholder="Type your answer in English" autocomplete="off" spellcheck="false" aria-label="Answer ${n}" ${locked?"disabled":""}>`
+:order(l,i).map((o,k)=>`<label><input type="radio" name="q${i}" data-i="${i}" value="${o}" ${a===o?"checked":""} ${locked?"disabled":""}> ${"ABCD"[k]}. ${q[1][o]}</label>`).join("");
+return`<div class="q ${locked?(right(l,s,i)?"ok":"no"):""}"><p><b>${n}.</b> ${q[0]}</p>${body}${locked?fb(l,s,i):""}</div>`}
+function render(){
+if(view.p==="home"){const t=total([0,1,2,3,4,5]),done=L.filter((_,l)=>total([l]).d===3).length;
+el(`<div class="hero"><div><h1>Molecular Biology exam practice</h1><p>${done} of 6 lectures completed</p><p>${t.n?"Overall score: "+t.c+"/"+t.n:"No section submitted yet"}</p></div><div class="ring" style="--v:${t.n?Math.round(t.c/t.n*100):0}" role="img" aria-label="Overall score ${pct(t.c,t.n)}"><b>${pct(t.c,t.n)}</b></div></div><div class="grid">`+
+L.map((x,l)=>{const r=total([l]);return`<button class="lec" data-go="${l}"><span class="num">${l+1}</span><b>${x[0]}</b><span class="mut">${r.d===3?"Completed":r.d||[0,1,2].some(s=>Object.keys(rec(l,s).a).length)?"In progress":"Not started"}, ${r.d}/3 sections${r.n?`, score ${r.c}/${r.n} (${pct(r.c,r.n)})`:""}</span><progress max="3" value="${r.d}" aria-label="Sections completed"></progress></button>`}).join("")+`</div>`+
+`<div class="row"><button data-act="mist">Review my mistakes</button><button data-act="reset">${view.confirm?"Press again to erase everything":"Reset all progress"}</button></div>`)}
+else if(view.p==="mist"){let h=`<button data-act="home">Back to lectures</button><h1>My mistakes</h1>`,any=0;
+L.forEach((x,l)=>[0,1,2].forEach(s=>{if(!rec(l,s).done)return;const w=items(l,s).map((_,i)=>i).filter(i=>!right(l,s,i));if(!w.length)return;any=1;
+h+=`<h2>Lecture ${l+1}, ${S[s]}</h2><button data-retry="${l},${s}">Retry these ${w.length}</button>`+w.map((i,k)=>card(l,s,i,k+1)).join("")}));
+el(h+(any?"":"<p>No mistakes to review. Submit a section and wrong answers will appear here.</p>"))}
+else{const{l,s}=view,r=rec(l,s),t=total([l]),[c,n]=score(l,s);
+el(`<button data-act="home">Back to lectures</button><h1>Lecture ${l+1}: ${L[l][0]}</h1><div class="row">${S.map((x,k)=>`<button data-tab="${k}" aria-pressed="${k===s}">${x}${rec(l,k).done?" ✓":""}</button>`).join("")}</div>`+
+(t.d===3?`<div class="q ok score">Lecture completed. ${line(t.c,t.n)}</div>`:"")+
+(r.done?`<div class="q score" role="status">${S[s]}: ${line(c,n)}</div>`:"")+
+items(l,s).map((_,i)=>card(l,s,i,i+1)).join("")+
+`<div class="row">${r.done?`${c<n?`<button class="go" data-act="wrong">Retry wrong answers</button>`:""}<button data-act="all">Retry whole section</button>${s<2?`<button data-tab="${s+1}">Go to ${S[s+1]}</button>`:""}`:`<button class="go" data-act="submit">Submit ${S[s]}</button>`}</div>`+(view.warn&&!r.done?`<p role="alert">${view.warn} unanswered. Press Submit again to correct anyway.</p>`:""))}}
+function retry(l,s){const r=rec(l,s);items(l,s).forEach((_,i)=>{if(!right(l,s,i))delete r.a[i]});r.done=false;save();view={p:"lec",l,s};render();scrollTo(0,0)}
+$.addEventListener("input",e=>{const i=e.target.dataset.i;if(i===undefined)return;rec(view.l,view.s).a[i]=view.s?e.target.value:+e.target.value;save()});
+$.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset,{l,s}=view;
+if(d.go!==undefined)view={p:"lec",l:+d.go,s:0};
+else if(d.tab!==undefined)view={p:"lec",l,s:+d.tab};
+else if(d.retry){const[a,c]=d.retry.split(",").map(Number);return retry(a,c)}
+else if(d.act==="home")view={p:"home"};
+else if(d.act==="mist")view={p:"mist"};
+else if(d.act==="reset"){if(view.confirm){st={};save();view={p:"home"}}else{view.confirm=1;return render()}}
+else if(d.act==="wrong")return retry(l,s);
+else if(d.act==="all"){st[l+"-"+s]={a:{},done:false};save()}
+else if(d.act==="submit"){const r=rec(l,s),miss=items(l,s).filter((_,i)=>r.a[i]===undefined||r.a[i]==="").length;
+if(miss&&!view.warn){view.warn=miss;return render()}r.done=true;r.n=items(l,s).length;view.warn=0;save()}
+render();scrollTo(0,0)});
+render();
+</script></body></html>
