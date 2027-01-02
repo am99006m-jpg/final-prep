@@ -1,29 +1,33 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Database Chapters 1-3 — Doctor Questions</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:#fff;color:#111}
-.wrap{max-width:860px;margin:0 auto;padding:28px 18px 70px}
-.top{display:flex;justify-content:space-between;border-bottom:3px solid #111;padding-bottom:10px;font-weight:800;letter-spacing:.08em;font-size:13px}
-h1{font-size:clamp(44px,9vw,84px);line-height:.95;margin:26px 0 6px}h1 em{color:#f06400;font-style:normal}
-.sub{font-size:20px;color:#444}.hl{background:#ffe45c;padding:0 6px}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0}
-button{font:inherit;cursor:pointer;border:2px solid #111;background:#fff;padding:9px 16px;border-radius:999px;font-weight:700}
-button.on{background:#111;color:#fff}button:hover{transform:translateY(-1px)}
-.bar{height:10px;background:#eee;border:1.5px solid #111;margin:14px 0 6px}.bar i{display:block;height:100%;background:#f06400;width:0;transition:.3s}
-.stats{display:flex;justify-content:space-between;color:#444;font-weight:700}
-.card{border-top:4px solid #111;margin-top:26px;padding-top:18px}
-.meta{color:#f06400;font-weight:900;letter-spacing:.06em}
-.q{font-size:clamp(20px,3.4vw,27px);line-height:1.5;font-weight:650;direction:ltr;text-align:left;margin:14px 0 20px}
-.opt{display:block;width:100%;text-align:left;direction:ltr;border:2px solid #ddd;border-radius:14px;padding:15px 17px;margin:10px 0;background:#fff;font-size:17px;line-height:1.45}
-.opt:hover{border-color:#111}.opt.right{border-color:#16803c;background:#eaf7ee}.opt.wrong{border-color:#d92d20;background:#fff0ef}.opt:disabled{cursor:default;opacity:1;color:#111}
-.exp{display:none;background:#fff7cc;border-right:6px solid #f06400;padding:14px 16px;font-size:18px;line-height:1.7;margin:16px 0}
-.nav{display:flex;gap:10px;justify-content:space-between;margin-top:22px}.nav button{flex:1;padding:13px}
-.done{text-align:center;padding:40px 0}.done .score{font-size:90px;font-weight:900;color:#f06400}
-.small{color:#666;font-size:14px;text-align:center;margin-top:18px}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;color:#f5f7ff;background:radial-gradient(900px 500px at 85% -10%,rgba(124,58,237,.35),transparent 60%),radial-gradient(800px 500px at 0% 110%,rgba(6,182,212,.35),transparent 60%),linear-gradient(160deg,#070b1d,#0d1230 55%,#081826)}
+.wrap{max-width:920px;margin:0 auto;padding:34px 18px 80px}
+.hero{background:linear-gradient(135deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.16);border-radius:28px;padding:30px;backdrop-filter:blur(14px);box-shadow:0 24px 70px rgba(0,0,0,.5)}
+.badge{display:inline-block;background:linear-gradient(90deg,#8b5cf6,#06b6d4);padding:6px 14px;border-radius:999px;font-weight:800;font-size:13px;letter-spacing:.06em}
+h1{font-size:clamp(42px,8vw,76px);line-height:1.02;margin:18px 0 8px}h1 em{font-style:normal;background:linear-gradient(90deg,#a78bfa,#22d3ee,#34d399);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:19px;color:#c7cdf5;line-height:1.8}.hl{background:rgba(250,204,21,.2);color:#fde68a;padding:1px 8px;border-radius:8px}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin:26px 0 18px}
+button{font:inherit;cursor:pointer;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#eef1ff;padding:10px 18px;border-radius:999px;font-weight:750;transition:.2s}
+button:hover{transform:translateY(-2px);border-color:#22d3ee}button.on{background:linear-gradient(90deg,#8b5cf6,#06b6d4);border-color:transparent;color:#fff;box-shadow:0 10px 28px rgba(6,182,212,.35)}
+.bar{height:12px;background:rgba(255,255,255,.08);border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8b5cf6,#22d3ee,#34d399);border-radius:999px;transition:.4s}
+.stats{display:flex;justify-content:space-between;color:#aeb7e8;font-weight:750;margin-top:9px}
+.card{margin-top:24px;background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.15);border-radius:28px;padding:28px;backdrop-filter:blur(14px);box-shadow:0 24px 70px rgba(0,0,0,.45);animation:rise .35s ease}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.meta{display:inline-block;color:#67e8f9;font-weight:900;letter-spacing:.08em;background:rgba(6,182,212,.12);border:1px solid rgba(6,182,212,.35);padding:5px 12px;border-radius:999px;font-size:13px}
+.q{font-size:clamp(20px,3.4vw,27px);line-height:1.55;font-weight:650;direction:ltr;text-align:left;margin:20px 0 22px}
+.opt{display:block;width:100%;text-align:left;direction:ltr;border:1.5px solid rgba(255,255,255,.15);border-radius:18px;padding:16px 18px;margin:11px 0;background:rgba(255,255,255,.04);color:#f5f7ff;font-size:17px;line-height:1.5;font-weight:550}
+.opt:hover{border-color:#22d3ee;background:rgba(34,211,238,.08)}.opt.right{border-color:#34d399;background:rgba(52,211,153,.14)}.opt.wrong{border-color:#fb7185;background:rgba(251,113,133,.14)}.opt:disabled{cursor:default;opacity:1}
+.exp{background:linear-gradient(135deg,rgba(250,204,21,.14),rgba(249,115,22,.1));border:1px solid rgba(250,204,21,.35);border-radius:18px;padding:16px 18px;font-size:18px;line-height:1.8;margin:18px 0}
+.nav{display:flex;gap:11px;margin-top:24px}.nav button{flex:1;padding:14px;font-size:17px}.nav button:not(:disabled):first-child{background:linear-gradient(90deg,#8b5cf6,#06b6d4);border-color:transparent}
+button:disabled{opacity:.35;cursor:default;transform:none}
+.done{text-align:center;padding:36px 0}.done .score{font-size:96px;font-weight:900;background:linear-gradient(90deg,#a78bfa,#22d3ee,#34d399);-webkit-background-clip:text;background-clip:text;color:transparent}
+.small{color:#8b93c4;font-size:14px;text-align:center;margin-top:22px}
+@media(max-width:560px){.hero,.card{padding:21px;border-radius:22px}}
 </style></head><body><div class="wrap">
-<div class="top"><span>DATABASE — CHAPTERS 1 · 2 · 3</span><span>60 QUESTIONS</span></div>
+<div class="hero"><span class="badge">DATABASE · CHAPTERS 1 · 2 · 3 · 60 QUESTIONS</span>
 <h1>Doctor's<br><em>Questions</em></h1>
-<div class="sub">حل أسئلة الدكتور بنفسك — <span class="hl">تصحيح فوري وشرح بعد كل سؤال</span></div>
+<div class="sub">حل أسئلة الدكتور بنفسك — <span class="hl">تصحيح فوري وشرح بعد كل سؤال</span></div></div>
 <div class="filters" id="filters"></div>
 <div class="bar"><i id="fill"></i></div><div class="stats"><span id="pos"></span><span id="score"></span></div>
 <div id="app"></div>
@@ -45,12 +49,12 @@ function render(scroll=true){
  document.getElementById('fill').style.width=(done/60*100)+'%';
  document.getElementById('score').textContent=`صح ${right} من ${done} اتحلوا`;
  const app=document.getElementById('app');
- if(!L.length){document.getElementById('pos').textContent='';app.innerHTML='<div class="done"><h2>مفيش غلطات هنا 🎉</h2><p>ارجع لفلتر الكل وكمل حل.</p></div>';return}
+ if(!L.length){document.getElementById('pos').textContent='';app.innerHTML='<div class="card done"><h2>مفيش غلطات هنا 🎉</h2><p>ارجع لفلتر الكل وكمل حل.</p></div>';return}
  if(idx>=L.length)idx=L.length-1;const q=L[idx];const picked=answers[q.n];
  document.getElementById('pos').textContent=`سؤال ${idx+1} من ${L.length}`;
- app.innerHTML=`<div class="card"><div class="meta">QUESTION ${q.n} · CHAPTER ${q.ch}</div><div class="q">${q.q}</div>`+
+ app.innerHTML=`<div class="card"><span class="meta">QUESTION ${q.n} · CHAPTER ${q.ch}</span><div class="q">${q.q}</div>`+
  q.o.map((o,i)=>`<button class="opt ${picked!==undefined?(i===q.a?'right':i===picked?'wrong':''):''}" ${picked!==undefined?'disabled':''} onclick="pick(${q.n},${i})">${o}</button>`).join('')+
- (picked!==undefined?`<div class="exp" style="display:block">${picked===q.a?'✅ صح يا نجم. ':'❌ مش دي. '}${q.e}</div>`:'')+
+ (picked!==undefined?`<div class="exp">${picked===q.a?'✅ صح يا نجم. ':'❌ مش دي. '}${q.e}</div>`:'')+
  `<div class="nav"><button onclick="move(1)" ${idx>=L.length-1?'disabled':''}>اللي بعده ←</button><button onclick="move(-1)" ${idx===0?'disabled':''}>→ اللي قبله</button></div>`+
  (done===60?`<div class="done"><div class="score">${right}/60</div><h2>خلصت الـ 60 سؤال</h2><p>راجع الغلطات من فلتر «الغلطات بس» وبعدين عيدها.</p></div>`:'')+'</div>';
  if(scroll)window.scrollTo({top:0,behavior:'smooth'});
